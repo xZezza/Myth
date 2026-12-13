@@ -3,7 +3,7 @@
 Richiede FFmpeg, kokoro-onnx==0.6.1 e soundfile. Passare la cartella che
 contiene kokoro-v1.0.int8.onnx e voices-v1.0.bin, dalla release v1.0 di
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0.
-Usare --schede per le voci mitologiche e indicare uno slug per un solo MP3.
+Usare --schede per le voci mitologiche e indicare gli slug degli MP3 da generare.
 """
 
 import argparse
@@ -36,7 +36,7 @@ def paragrafi_da_leggere(file):
 def main():
     argomenti = argparse.ArgumentParser(description=__doc__)
     argomenti.add_argument('modelli', type=Path, help='Cartella dei file Kokoro v1.0')
-    argomenti.add_argument('slug', nargs='?', help='Nome del file Markdown senza estensione')
+    argomenti.add_argument('slug', nargs='*', help='Nomi dei file Markdown senza estensione')
     argomenti.add_argument('--schede', action='store_true', help='Genera l’audio delle schede mitologiche')
     scelta = argomenti.parse_args()
     sorgente = CONTENUTI / ('schede' if scelta.schede else 'storie')
@@ -47,9 +47,11 @@ def main():
             r'^genere:\s*Autori\s*$', file.read_text(encoding='utf-8').split('---\n', 2)[1], re.MULTILINE
         )]
     if scelta.slug:
-        contenuti = [file for file in contenuti if file.stem == scelta.slug]
-        if not contenuti:
-            argomenti.error(f'Voce non trovata in {sorgente.name}: {scelta.slug}')
+        richiesti = set(scelta.slug)
+        mancanti = richiesti.difference(file.stem for file in contenuti)
+        if mancanti:
+            argomenti.error(f'Voci non trovate in {sorgente.name}: {", ".join(sorted(mancanti))}')
+        contenuti = [file for file in contenuti if file.stem in richiesti]
     sintesi = Kokoro(str(scelta.modelli / 'kokoro-v1.0.int8.onnx'), str(scelta.modelli / 'voices-v1.0.bin'))
     destinazione.mkdir(parents=True, exist_ok=True)
 
