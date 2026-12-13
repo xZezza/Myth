@@ -162,7 +162,7 @@ document.addEventListener('click', (event) => {
     introduzione = false;
     if (!saltaIntroduzione && collegamento.hash !== location.hash) history.pushState(null, '', collegamento.hash);
     mostraVista();
-    if (cambiaVista) {
+    if (cambiaVista || vista === 'inizio') {
       const titolo = document.getElementById(`titolo-${vista === 'esplora' ? ambienteAttivo : vista}`);
       titolo?.focus({ preventScroll: true });
       window.scrollTo(0, 0);

@@ -67,7 +67,11 @@ const menu = [
   <body>
     <a class="salta" href="#contenuto">Salta al contenuto</a>
     <header class="testata">
-      <h1><img src="/immagini/mythos.svg" alt={nomeSito} width="350" height="92" /></h1>
+      <h1 aria-label={nomeSito}>
+        <a href="#inizio" data-navigazione="inizio" aria-label="Mythos, torna alla home">
+          <img src="/immagini/mythos.svg" alt={nomeSito} width="350" height="92" />
+        </a>
+      </h1>
     </header>
 
     <main class="pagina" id="contenuto" tabindex="-1">
@@ -421,6 +425,7 @@ const menu = [
   }
 
   .testata h1 { margin: 0; }
+  .testata a { display: block; }
   .testata img { width: clamp(11.9rem, 41vw, 15.9rem); height: auto; }
 
   .pagina {
