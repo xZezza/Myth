@@ -17,11 +17,11 @@ export function collegaNarrazione(scheda: HTMLElement) {
     pausa: 'Riprendi',
   };
 
-  function aggiorna(fase: keyof typeof etichette) {
+  const aggiorna = (fase: keyof typeof etichette) => {
     etichetta.textContent = etichette[fase];
     if (fase === 'pronta' && document.activeElement === interrompi) riproduci.focus({ preventScroll: true });
     interrompi.hidden = fase === 'pronta';
-  }
+  };
 
   const comandi = { riproduci, interrompi, stato, aggiorna };
   const audio = scheda.querySelector<HTMLAudioElement>('[data-audio-racconto]');

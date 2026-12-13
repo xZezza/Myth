@@ -2,7 +2,6 @@
 import { direzioni, larghezza, mappa, puntoGomitolo } from '../lib/gioco-labirinto';
 import { ritrattoPer } from '../lib/ritratti';
 import Gomitolo from './Gomitolo.astro';
-import '../styles/gioco-labirinto.css';
 
 const arianna = ritrattoPer('arianna');
 const pedine = [
@@ -32,12 +31,12 @@ const pedine = [
         <div class="gioco-casella" data-casella={y * larghezza + x} data-terreno={segno}></div>
       )))}
       <svg class="gioco-filo" viewBox={`0 0 ${larghezza} ${mappa.length}`} fill="none">
-        <polyline data-filo points="" />
-        <circle data-punta-filo r=".13" fill="#ffd3a0" hidden />
+        <polyline data-filo />
+        <circle data-punta-filo r=".13" fill="#ffd3a0" visibility="hidden" />
         <Gomitolo id="gomitolo-labirinto" x={puntoGomitolo.x - 0.56} y={puntoGomitolo.y - 0.56} lato={1.12} />
       </svg>
       {pedine.map(({ nome, id, ritratto }) => (
-        <span class={`gioco-pedina gioco-pedina-${id}`} data-pedina={id} title={nome} hidden>
+        <span class={`gioco-pedina gioco-pedina-${id}`} data-pedina={id} title={nome} hidden={id === 'minotauro'}>
           <span class="gioco-segnalino">
             {ritratto ? <img src={ritratto.url} alt="" width="40" height="40" loading="lazy" /> : nome[0]}
           </span>
@@ -71,3 +70,137 @@ const pedine = [
 <script>
   import '../scripts/gioco-labirinto';
 </script>
+
+<style>
+  .gioco-labirinto { max-width: 53rem; margin: 0 auto 1.5rem; }
+  .gioco-labirinto h2 {
+    margin: 0 0 .9rem;
+    font: 400 clamp(2.4rem, 7vw, 4.25rem)/1.04 var(--titoli);
+    letter-spacing: -.04em;
+  }
+  .gioco-labirinto h2:focus, .gioco-area:focus, .gioco-esito h3:focus { outline: none; }
+
+  .gioco-intro {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--bordo);
+    border-radius: .35rem;
+    background: #281c17;
+  }
+  .gioco-intro img { width: 100%; height: 100%; max-height: 23rem; object-fit: cover; object-position: center 42%; }
+  .gioco-intro-testo { align-self: center; padding: clamp(1.05rem, 4vw, 2.45rem); }
+  .gioco-intro-testo > p:first-child { margin: 0 0 1.15rem; font: 400 clamp(1.15rem, 3.2vw, 1.6rem)/1.32 var(--titoli); }
+  .gioco-fonte { margin: .95rem 0 0; color: var(--secondario); font-size: .82rem; }
+  .gioco-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+  .gioco-azioni a { color: var(--ambra); font-size: .88rem; text-underline-offset: .15em; }
+  .gioco-azioni .gioco-salta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .36rem .65rem;
+    border: 1px solid #95674d;
+    border-radius: .25rem;
+    text-decoration: none;
+  }
+  .gioco-azioni .gioco-salta:hover { background: #563429; }
+  .gioco-area {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.85rem, 4vw, 2rem);
+  }
+  .gioco-mappa {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--colonne), minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    aspect-ratio: var(--colonne) / var(--righe);
+    border: 1px solid #76513c;
+    border-radius: .18rem;
+    overflow: hidden;
+    background: #1b1411;
+  }
+  .gioco-casella { position: relative; display: grid; place-items: center; min-width: 0; background: #211713; }
+  .gioco-casella[data-terreno="#"] {
+    background: linear-gradient(150deg, #70503e, #3f2a22 76%);
+    box-shadow: inset 0 0 0 1px #382219, inset 0 0 0 2px #654537;
+  }
+  .gioco-casella[data-terreno="E"] { background: #71502f; }
+  .gioco-casella[data-terreno="C"] { background: #613f2a; }
+  .gioco-casella[data-terreno="C"]::before {
+    content: '';
+    width: 36%;
+    aspect-ratio: 1;
+    transform: rotate(45deg);
+    border: 1px solid #dcb282;
+    background: #a76e46;
+  }
+  .gioco-casella[data-passo] { cursor: pointer; box-shadow: inset 0 0 0 1px #aa734d; }
+  .gioco-casella[data-passo]:hover { background-color: #563a2b; }
+  .gioco-filo { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .gioco-filo polyline {
+    stroke: #f47e59;
+    stroke-width: .085;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .gioco-mappa[data-vittoria] .gioco-casella[data-terreno="E"] { box-shadow: inset 0 0 0 1px var(--ambra); }
+  .gioco-pedina {
+    position: absolute;
+    z-index: 2;
+    inset: 0 auto auto 0;
+    display: grid;
+    place-items: center;
+    width: calc(100% / var(--colonne));
+    height: calc(100% / var(--righe));
+    transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%));
+    transition: transform var(--durata-passo, 125ms) cubic-bezier(.25, .6, .35, 1);
+    pointer-events: none;
+  }
+  .gioco-mappa[data-ripristino] .gioco-pedina { transition: none; }
+  .gioco-segnalino {
+    display: grid;
+    place-items: center;
+    width: 84%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1.5px solid #ffd3a0;
+    border-radius: 50%;
+    background: #4a2d22;
+    color: #ffe6c9;
+  }
+  .gioco-pedina-minotauro { z-index: 3; }
+  .gioco-pedina-minotauro .gioco-segnalino { border-color: #f58263; }
+  .gioco-pedina img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+  .gioco-obiettivo, .gioco-esito h3 { margin: 0; font: 400 clamp(1.25rem, 4vw, 1.85rem)/1.15 var(--titoli); }
+  .gioco-stato { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .gioco-istruzioni { margin: .65rem 0 0; color: var(--secondario); font-size: .85rem; }
+  .gioco-frecce { display: grid; width: fit-content; grid-template-columns: repeat(3, 2.75rem); gap: .26rem; margin-top: .8rem; }
+  .gioco-frecce button:first-child { grid-column: 2; }
+  .gioco-frecce button:nth-child(2) { grid-column: 1; }
+  .gioco-frecce button, .gioco-azioni button {
+    min-height: 2.75rem;
+    padding: .36rem .65rem;
+    border: 1px solid #95674d;
+    border-radius: .25rem;
+    background: #37231b;
+    font-size: .9rem;
+  }
+  .gioco-frecce button { padding: 0; font-size: 1.3rem; touch-action: manipulation; }
+  .gioco-frecce button:hover, .gioco-azioni button:hover { background: #563429; }
+  .gioco-azioni .gioco-pulsante { border-color: var(--ambra); background: #ecc29a; color: #291a14; font-weight: 650; }
+  .gioco-azioni .gioco-pulsante:hover { background: #ffdbb6; }
+  .gioco-gomitolo { width: 3.55rem; margin-bottom: .35rem; }
+  .gioco-esito p { margin: .5rem 0 .85rem; }
+
+  @media (max-width: 650px) {
+    .gioco-intro, .gioco-area { grid-template-columns: minmax(0, 1fr); }
+    .gioco-intro img { height: clamp(10rem, 47vw, 15rem); object-position: center 36%; }
+    .gioco-area { max-width: 25rem; margin: 0 auto; }
+    .gioco-mappa { width: min(100%, 55svh); justify-self: center; }
+    .gioco-comandi { text-align: center; }
+    .gioco-frecce { margin-inline: auto; }
+  }
+</style>

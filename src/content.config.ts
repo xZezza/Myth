@@ -12,7 +12,7 @@ const schede = defineCollection({
     genere: z.enum(generi),
     ambienti: z.array(z.enum(nomiAmbienti)),
     fonti: fontiAntiche,
-    collegamenti: z.array(z.string()),
+    collegamenti: z.array(reference('schede')),
     lo_trovi_in: z.array(z.string()),
     immagine: z.object({
       url: z.union([z.url(), z.string().startsWith('/immagini/')]),

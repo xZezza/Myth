@@ -9,7 +9,6 @@ import Simbolo from '../components/Simbolo.astro';
 import { ambienti, nomePerIndice } from '../lib/catalogo';
 import { dopoFry } from '../lib/letture';
 import { ritrattoPer } from '../lib/ritratti';
-import '../styles/sillabario.css';
 
 const nomeSito = 'Mythos';
 const narrazioni = import.meta.glob<string>('../assets/narrazioni/**/*.mp3', {
@@ -22,6 +21,9 @@ const schede = (await getCollection('schede')).map((scheda) => ({
   ritratto: ritrattoPer(scheda.id),
 }));
 const perId = new Map(schede.map((scheda) => [scheda.id, scheda]));
+function schedeCollegate(riferimenti: { id: string }[]) {
+  return riferimenti.map(({ id }) => perId.get(id)).filter((scheda) => scheda !== undefined);
+}
 const alfabetiche = [...schede].sort((prima, seconda) =>
   nomePerIndice(prima.data.nome).localeCompare(nomePerIndice(seconda.data.nome), 'it')
 );
@@ -143,7 +145,7 @@ const menu = [
                 <div class="scena-testo">
                   <h2 id={`titolo-${id}`} tabindex="-1">{nome}</h2>
                   <p class="progresso">
-                    <span class="progresso-binario" aria-hidden="true"><span data-progresso-barra></span></span>
+                    <progress class="progresso-binario" aria-hidden="true" max={Math.max(carte.length, 1)} value="0"></progress>
                     <span data-progresso role="status">0 su {carte.length} scoperte</span>
                   </p>
                 </div>
@@ -152,7 +154,12 @@ const menu = [
               <ul class="carte" aria-label={`Schede di ${nome}`}>
                 {carte.map(({ id: schedaId, data, ritratto }, posizione) => (
                   <li data-voce data-genere-voce={data.genere}>
-                    <button class:list={['carta', `frammento-${posizione % 3}`, { 'carta-illustrata': ritratto }]} type="button" data-scheda={schedaId} aria-haspopup="dialog">
+                    <button
+                      class:list={['carta', posizione % 3 > 0 && `frammento-${posizione % 3}`, { 'carta-illustrata': ritratto }]}
+                      type="button"
+                      data-scheda={schedaId}
+                      aria-haspopup="dialog"
+                    >
                       {ritratto && (
                         <span class="carta-arte">
                           <img src={ritratto.url} alt="" width="560" height="700" loading="lazy" decoding="async" />
@@ -231,7 +238,7 @@ const menu = [
       <Letture />
     </main>
 
-    <footer class="barra" hidden>
+    <footer class="barra">
       <nav aria-label="Navigazione principale">
         <a data-navigazione="inizio" href="#inizio">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
@@ -269,6 +276,7 @@ const menu = [
 
     {schedeComplete.map(({ id, data, ritratto, audio, Content }) => {
       const collegate = storie.filter(({ data }) => data.collegamenti.some((scheda) => scheda.id === id));
+      const collegamenti = schedeCollegate(data.collegamenti);
       const consigli = dopoFry.filter(({ schede }) => schede?.includes(id));
       return (
         <template id={`scheda-${id}`}>
@@ -308,14 +316,13 @@ const menu = [
                   </ul>
                 </>
               )}
-              {data.collegamenti.some((collegamento) => perId.has(collegamento)) && (
+              {collegamenti.length > 0 && (
                 <>
                   <h3>Collegamenti</h3>
                   <ul class="collegamenti">
-                    {data.collegamenti.flatMap((collegamento) => {
-                      const altra = perId.get(collegamento);
-                      return altra ? <li><button type="button" data-scheda={altra.id}>{altra.data.nome}</button></li> : [];
-                    })}
+                    {collegamenti.map((altra) => (
+                      <li><button type="button" data-scheda={altra.id}>{altra.data.nome}</button></li>
+                    ))}
                   </ul>
                 </>
               )}
@@ -352,10 +359,9 @@ const menu = [
           <footer class="scheda-fonti">
             <h3>Schede collegate</h3>
             <ul class="collegamenti">
-              {data.collegamenti.flatMap(({ id }) => {
-                const scheda = perId.get(id);
-                return scheda ? <li><button type="button" data-scheda={id}>{scheda.data.nome}</button></li> : [];
-              })}
+              {schedeCollegate(data.collegamenti).map((scheda) => (
+                <li><button type="button" data-scheda={scheda.id}>{scheda.data.nome}</button></li>
+              ))}
             </ul>
             <FontiAntiche fonti={data.fonti} />
           </footer>
@@ -368,3 +374,555 @@ const menu = [
     </script>
   </body>
 </html>
+
+<style is:global>
+  :root {
+    color-scheme: dark;
+    --fondo: #171310;
+    --pannello: #211816;
+    --bordo: #50342a;
+    --rame: #d18561;
+    --ambra: #edb485;
+    --testo: #f4e2cb;
+    --secondario: #c7ab95;
+    --titoli: Georgia, 'Times New Roman', serif;
+    --testi: system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    min-height: 100svh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(ellipse at 50% 0%, #2a1c16 0%, transparent 35rem), var(--fondo);
+    color: var(--testo);
+    font-family: var(--testi);
+    line-height: 1.5;
+  }
+
+  body:has(dialog[open]) { overflow: hidden; }
+  img, svg { display: block; }
+  img { max-width: 100%; }
+  button, input { font: inherit; }
+  button { color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ambra); outline-offset: 4px; }
+  .salta { position: fixed; z-index: 5; inset: 1rem auto auto 1rem; transform: translateY(-200%); padding: .6rem 1rem; background: var(--fondo); }
+  .salta:focus { transform: none; }
+
+  .testata {
+    display: grid;
+    justify-items: center;
+    padding: 1.85rem 1rem 1.55rem;
+  }
+
+  .testata h1 { margin: 0; }
+  .testata img { width: clamp(11.9rem, 41vw, 15.9rem); height: auto; }
+
+  .pagina {
+    width: min(100% - 3.5rem, 72rem);
+    margin: 0 auto;
+    flex: 1;
+  }
+
+  .ambienti, .filtri, .alfabeto {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bordo) transparent;
+  }
+
+  .ambienti { justify-content: safe center; padding: .3rem .3rem .9rem; }
+
+  .ambienti a, .filtri button, .filtri a, .alfabeto button {
+    flex: none;
+    padding: .55rem .85rem;
+    min-height: 2.5rem;
+    border: 1px solid var(--bordo);
+    border-radius: .3rem;
+    background: transparent;
+    color: var(--secondario);
+    text-decoration: none;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
+
+  .ambienti a:hover, .filtri button:hover, .filtri a:hover, .alfabeto button:enabled:hover {
+    border-color: var(--rame);
+    color: var(--testo);
+  }
+
+  .ambienti [aria-current], .filtri [aria-pressed="true"], .alfabeto [aria-pressed="true"] {
+    border-color: var(--rame);
+    background: #472921;
+    color: #ffe5ca;
+  }
+
+  .scena {
+    isolation: isolate;
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 10.5rem;
+    border: 1px solid #644131;
+    overflow: hidden;
+    background: #201611;
+  }
+
+  .scena-illustrata { aspect-ratio: 2 / 1; min-height: 21rem; }
+
+  .scena::before, .scena::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    content: '';
+    height: 16px;
+    background: #231713 url('/immagini/greca.svg') repeat-x center / 32px 16px;
+    border-bottom: 1px solid #523426;
+    opacity: .85;
+    pointer-events: none;
+  }
+
+  .scena::after { inset: auto 0 0; border-top: 1px solid #523426; border-bottom: 0; }
+  .scena-immagine {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+  }
+
+  .inizio { padding-bottom: 1.65rem; }
+  .inizio-scena { min-height: clamp(17rem, 39vw, 29rem); align-items: end; }
+  .inizio-scena .scena-immagine { object-position: center 49%; }
+  .inizio-testo {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    align-content: end;
+    gap: .9rem;
+    min-height: 65%;
+    padding: clamp(2.2rem, 5vw, 4.5rem) clamp(1.2rem, 5vw, 4rem);
+    background: linear-gradient(0deg, #1b120ef2, #1b120e9c 45%, transparent);
+  }
+  .inizio-testo h2 {
+    margin: 0;
+    font: 400 clamp(2.8rem, 7.3vw, 5.85rem)/.95 var(--titoli);
+    letter-spacing: -.045em;
+    text-shadow: 0 2px 20px #211511;
+  }
+  .inizio-testo h2:focus { outline: none; }
+  .inizio-azioni { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .inizio-visita {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 2.75rem;
+    padding: .35rem .85rem;
+    border: 1px solid var(--ambra);
+    border-radius: .2rem;
+    background: #281915;
+    color: #ffe5ca;
+    font-size: .9rem;
+    text-decoration: none;
+  }
+  .inizio-visita:hover { background: #543026; }
+  .inizio-gioco { background: #ecc29a; color: #291a14; font-weight: 650; }
+  .inizio-gioco:hover { background: #ffdbb6; }
+  .menu-inizio { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: .9rem; }
+  .menu-inizio a {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: .28rem;
+    min-height: 6.5rem;
+    padding: .78rem 2rem .78rem .9rem;
+    border: 1px solid var(--bordo);
+    border-radius: .3rem;
+    background: linear-gradient(145deg, #30201a, var(--pannello));
+    text-decoration: none;
+  }
+  .menu-inizio a:hover { border-color: var(--rame); }
+  .menu-inizio-titolo { font: 400 clamp(1.15rem, 2.5vw, 1.7rem)/1.12 var(--titoli); }
+  .menu-inizio-descrizione { color: var(--secondario); font-size: .85rem; line-height: 1.35; }
+  .menu-inizio-freccia { position: absolute; inset: .72rem .72rem auto auto; color: var(--ambra); }
+
+  #troia .scena-immagine, #il-mare-di-odisseo .scena-immagine { object-position: center top; }
+
+  .scena-testo {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    padding: 2rem clamp(1.3rem, 5vw, 4.25rem);
+  }
+
+  .scena-illustrata .scena-testo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    background: linear-gradient(90deg, #1b120ee8, #1b120ea8 23%, transparent 57%);
+  }
+
+  .scena-testo h2, .scheda-testa h2 {
+    margin: 0;
+    font: 400 clamp(2.65rem, 7.15vw, 5.2rem)/.98 var(--titoli);
+    letter-spacing: -.04em;
+  }
+
+  .scena-testo h2 { text-shadow: 0 2px 16px #1b120c; }
+  #titolo-terra-degli-eroi, #titolo-il-mare-di-odisseo { max-inline-size: min(100%, 6em); text-wrap: balance; }
+  .scena-testo h2:focus, .indice h2:focus { outline: none; }
+  .progresso { display: flex; align-items: center; gap: .7rem; color: var(--secondario); margin: 1.1rem 0 0; font-size: .875rem; }
+  .progresso-binario { display: block; appearance: none; width: 3.75rem; height: 3px; border: 0; background: #58372b; }
+  .progresso-binario::-webkit-progress-bar { background: #58372b; }
+  .progresso-binario::-webkit-progress-value { background: var(--ambra); }
+  .progresso-binario::-moz-progress-bar { background: var(--ambra); }
+
+  .filtri { padding: .4rem .3rem .6rem; margin: .8rem -.3rem 0; }
+  .filtri button, .filtri a { min-height: 2.2rem; padding-block: .35rem; border-radius: 100vmax; }
+
+  .carte {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(9.4rem, 19.5%, 13.7rem);
+    gap: .7rem;
+    margin: 0 -.3rem;
+    padding: .55rem .3rem .85rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #754a36 transparent;
+    list-style: none;
+  }
+
+  .carte > li { scroll-snap-align: start; min-width: 0; }
+
+  .carta {
+    --profilo: polygon(9% 0, 84% 3%, 94% 11%, 99% 67%, 94% 88%, 84% 98%, 0 100%, 1% 38%);
+    width: 100%;
+    min-height: 12.6rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: end;
+    isolation: isolate;
+    gap: .1rem;
+    padding: 1rem .95rem 1.05rem;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    color: #24130e;
+    transition: transform .2s ease;
+  }
+
+  .carta::before, .carta::after {
+    position: absolute;
+    inset: 0;
+    clip-path: var(--profilo);
+    z-index: -1;
+    content: '';
+  }
+
+  .carta::before { background: #8f523a; }
+  .carta::after {
+    inset: 1px 2px 4px 2px;
+    background:
+      url('/immagini/incisioni.svg') repeat-x center top / 80px 20px,
+      repeating-linear-gradient(110deg, transparent 0 13px, #5223170a 13px 14px, transparent 14px 20px),
+      radial-gradient(ellipse at top right, #e59d71, #c67a54 65%, #b76849);
+  }
+
+  .carta-illustrata {
+    aspect-ratio: 4 / 5;
+    color: var(--testo);
+  }
+
+  .carta-illustrata::after { display: none; }
+
+  .carta-arte {
+    position: absolute;
+    inset: 2px 3px 4px;
+    z-index: -1;
+    clip-path: var(--profilo);
+    background: #4a2c21;
+  }
+
+  .carta-arte img { width: 100%; height: 100%; object-fit: cover; }
+  .carta-arte::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(180deg, #21130bc9, transparent 25%, transparent 53%, #21130bf5 91%);
+  }
+
+  .carta:hover { transform: translateY(-4px); }
+  .frammento-1 { --profilo: polygon(0 11%, 14% 2%, 88% 0, 98% 9%, 99% 83%, 93% 96%, 12% 100%, 3% 87%); }
+  .frammento-2 { --profilo: polygon(10% 4%, 75% 0, 96% 9%, 100% 33%, 94% 89%, 85% 100%, 1% 97%, 0 78%); }
+  .carta-grafica { display: flex; justify-content: space-between; align-items: end; width: 100%; gap: .3rem; margin-bottom: .6rem; }
+  .carta-iniziale { font: 400 clamp(3.1rem, 6vw, 4.8rem)/.9 var(--titoli); }
+  .carta-grafica svg { width: clamp(2.55rem, 5vw, 3.8rem); height: auto; opacity: .83; }
+  .carta-nome { font: 600 clamp(1.15rem, 2vw, 1.45rem)/1.05 var(--titoli); }
+  .carta-genere { font-size: .875rem; font-weight: 500; }
+  .scoperta { display: inline-block; border: 1px solid currentColor; border-radius: 10rem; padding: .12rem .4rem; font-size: .75rem; font-weight: 600; }
+  .carta .scoperta { position: absolute; top: 1.1rem; right: .7rem; }
+  .carta-illustrata .carta-grafica { position: absolute; inset: 0; width: auto; margin: 0; pointer-events: none; }
+  .carta-illustrata .carta-iniziale { position: absolute; top: .85rem; left: 1rem; font-size: clamp(2rem, 3vw, 2.75rem); }
+  .carta-illustrata .carta-grafica svg { position: absolute; bottom: 1rem; right: 1rem; width: 1.45rem; }
+  .carta-illustrata .carta-nome, .carta-illustrata .carta-iniziale { text-shadow: 0 1px 6px #21130b; }
+  .carta-illustrata .carta-genere, .carta-illustrata .carta-grafica svg { color: var(--ambra); }
+  .carta-illustrata .scoperta { background: #21130be6; color: var(--ambra); }
+  .vuoto { border: 1px solid var(--bordo); padding: 1rem; margin: .65rem 0; color: var(--secondario); }
+
+  .barra {
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    margin-top: 1.1rem;
+    background: #171310f5;
+    border-top: 1px solid var(--bordo);
+    padding: .4rem 0 max(.4rem, env(safe-area-inset-bottom));
+  }
+
+  .pagina:has(> #inizio:not([hidden])) + .barra { display: none; }
+  .barra nav { display: flex; justify-content: center; gap: .75rem; }
+  .barra a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem 1rem;
+    min-width: 7.5rem;
+    border-radius: .3rem;
+    color: var(--secondario);
+    text-decoration: none;
+    font-size: .9rem;
+  }
+  .barra a svg { width: 1.3rem; height: 1.3rem; }
+  .barra a[aria-current] { background: #35231b; color: var(--ambra); }
+  .barra a:hover { color: var(--testo); }
+
+  .indice { max-width: 48rem; margin: 1rem auto; }
+  .indice h2, .storie h2, .letture h2 { margin: 0 0 1.25rem; font: 400 clamp(2.5rem, 6vw, 4.25rem)/1 var(--titoli); letter-spacing: -.04em; }
+  .storie h2:focus, .letture h2:focus { outline: none; }
+  .indice-az { color: var(--rame); }
+  .indice label { display: block; margin-bottom: .4rem; color: var(--secondario); font-size: .9rem; }
+  .indice input { width: 100%; padding: .8rem; color: var(--testo); background: var(--pannello); border: 1px solid var(--bordo); border-radius: .3rem; }
+  .indice input::placeholder { color: var(--secondario); }
+  .alfabeto { padding: .3rem .3rem .65rem; margin-inline: -.3rem; flex-wrap: wrap; }
+  .alfabeto button { min-width: 2rem; min-height: 2rem; padding: .15rem .45rem; }
+  .alfabeto button:disabled { opacity: .4; }
+  .voci { margin: .35rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--bordo); }
+  .voci button {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .65rem;
+    width: 100%;
+    min-height: 3rem;
+    padding: .5rem .3rem;
+    border: 0;
+    border-bottom: 1px solid var(--bordo);
+    background: transparent;
+    text-align: left;
+  }
+  .voci button:hover { background: var(--pannello); }
+  .voce-simbolo { color: var(--rame); }
+  .voce-simbolo svg { width: 1.8rem; margin-inline: auto; }
+  .voce-simbolo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 35%; border-radius: .25rem; }
+  .voce-nome { font: 400 1.2rem/1.3 var(--titoli); }
+  .voce-nome .scoperta { margin-left: .25rem; color: var(--ambra); font-family: var(--testi); }
+  .voce-genere { color: var(--secondario); font-size: .875rem; }
+
+  .storie { margin: 1rem auto 2rem; }
+  .storie-nota { margin: -.45rem 0 1rem; color: var(--secondario); }
+  .racconti {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .racconto {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--bordo);
+    border-radius: .35rem;
+    background: var(--pannello);
+    text-align: left;
+  }
+  .racconto:hover { border-color: var(--rame); }
+  .racconto img { width: 100%; height: auto; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 60% 40%; }
+  .racconto .racconto-ritratto { object-position: center 29%; }
+  .racconto-testo { display: grid; gap: .35rem; padding: .9rem 1.05rem 1.15rem; }
+  .racconto-ambiente { color: var(--ambra); font-size: .875rem; }
+  .racconto-titolo { font: 400 1.55rem/1.15 var(--titoli); }
+  .racconto-sommario { color: var(--secondario); font-size: .9rem; line-height: 1.5; }
+
+  .letture { max-width: 52rem; margin: 1rem auto 2rem; }
+  .letture-sezione + .letture-sezione { margin-top: 2rem; }
+  .letture-sezione > h3 { margin: 0; font: 400 clamp(1.65rem, 3.5vw, 2.15rem)/1.2 var(--titoli); }
+  .letture-elenco {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: .9rem;
+    padding: 0;
+    list-style: none;
+  }
+  .lettura { display: flex; flex-direction: column; padding: 1rem 1.2rem; border: 1px solid var(--bordo); border-radius: .3rem; background: var(--pannello); }
+  .lettura h4 { margin: 0; font: 400 1.6rem/1.2 var(--titoli); }
+  .lettura p { margin: .5rem 0; }
+  .lettura-meta, .lettura small { color: var(--secondario); font-size: .875rem; }
+  .lettura a, .lettura button { color: var(--ambra); text-decoration: underline; text-underline-offset: .16em; }
+  .lettura button { border: 0; padding: 0; background: none; }
+  .lettura > a { align-self: start; margin-top: auto; padding-top: .35rem; }
+
+  .pergamena {
+    --inchiostro: #29201b;
+    --seppia: #6a4030;
+    width: min(100%, 44rem);
+    max-width: 100%;
+    max-height: min(90dvh, 56rem);
+    margin: auto auto 0;
+    padding: 0;
+    border: 1px solid #bd8d69;
+    border-bottom: 0;
+    border-radius: .65rem .65rem 0 0;
+    background: radial-gradient(ellipse at 50% 17%, #f7e7ce, #ecd7b7 74%, #e4c8a3);
+    color: var(--inchiostro);
+    overscroll-behavior: contain;
+    scrollbar-color: #9e7459 #ecd7b7;
+    color-scheme: light;
+  }
+  .pergamena[open] { animation: solleva .28s ease-out; }
+  .pergamena::backdrop { background: #110b08bd; }
+  .pergamena-corpo { position: relative; padding: 2.1rem clamp(1.3rem, 5vw, 3.25rem) max(2rem, env(safe-area-inset-bottom)); }
+  .pergamena :focus-visible { outline-color: var(--seppia); }
+  .pergamena-chiudi { position: absolute; z-index: 1; top: .8rem; right: .8rem; margin: 0; }
+  .pergamena-chiudi button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid #a2785c; border-radius: 100%; background: #f3e1c5; }
+  .pergamena-chiudi svg { width: 1.35rem; height: 1.35rem; }
+  .scheda-testa { text-align: center; }
+  .scheda-simbolo { width: 3rem; margin: auto; color: var(--seppia); }
+  .scheda-testa p { margin: .4rem 0; color: var(--seppia); font-size: .875rem; }
+  .scheda-testa h2 { font-size: clamp(2.4rem, 7vw, 4rem); }
+  .scheda-testa h2:focus { outline: none; }
+  .scheda-testa .scheda-libro { margin-top: .85rem; }
+  .scheda-testa-illustrata {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.85rem, 4vw, 2rem);
+    padding-top: 1rem;
+    text-align: left;
+  }
+  .scheda-testa-illustrata .scheda-simbolo { margin-inline: 0; }
+  .scheda-testa-illustrata h2 { font-size: clamp(1.65rem, 6vw, 3.6rem); overflow-wrap: anywhere; }
+  .scheda-ritratto {
+    width: 100%;
+    height: auto;
+    max-height: 16rem;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 1px solid #a2785c;
+    border-radius: .2rem;
+  }
+  .scheda-mito { margin: 1.2rem 0; font: 400 1.12rem/1.58 var(--titoli); }
+  .scheda-mito p { margin: .75rem 0; }
+  .scheda-mito h3 {
+    margin: 1rem 0 .2rem;
+    padding-top: .55rem;
+    border-top: 1px solid #c7a489;
+    color: var(--seppia);
+    font: 650 .875rem/1.4 var(--testi);
+  }
+  .scheda-mito h3 + p { margin-top: 0; }
+  .racconto-testa { padding: .7rem 1.8rem 0; }
+  .narrazione { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin-top: .9rem; }
+  .narrazione button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 2.75rem;
+    padding: .4rem .8rem;
+    border: 1px solid #a2785c;
+    border-radius: 100vmax;
+    background: #f3e1c5;
+    color: var(--seppia);
+    font-size: .875rem;
+    font-weight: 650;
+  }
+  .narrazione button:hover { background: #e3c7a4; }
+  .narrazione button:disabled { cursor: default; opacity: .7; }
+  .narrazione svg { width: 1.25rem; height: 1.25rem; }
+  .narrazione p { flex-basis: 100%; margin: 0; color: var(--seppia); font-size: .875rem; text-align: center; }
+  .narrazione p:empty { margin-top: -.45rem; }
+  .opera { margin: 1.15rem 0; }
+  .opera img { width: 100%; max-height: 16rem; object-fit: contain; background: #261a15; border-radius: .2rem; color: var(--testo); }
+  .opera figcaption { font-size: .84rem; color: var(--seppia); margin-top: .45rem; }
+  .scheda-fonti { border-top: 1px solid #b99678; padding-top: .65rem; }
+  .scheda-fonti h3 { font: 600 1.1rem/1.2 var(--titoli); margin: .5rem 0; }
+  .scheda-fonti ul { font-size: .875rem; padding-left: 1.15rem; margin: .35rem 0 1rem; }
+  .scheda-fonti a, .opera a { color: #6c3625; text-underline-offset: .15em; }
+  .scheda-fonti .collegamenti { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
+  .scheda-letture { margin-block: 1.15rem; }
+  .scheda-letture ul { display: grid; gap: .5rem; padding: 0; list-style: none; }
+  .scheda-letture li { padding: .7rem .85rem; border: 1px solid #c7a489; border-radius: .25rem; }
+  .scheda-letture li > a { font: 600 1.12rem/1.3 var(--titoli); }
+  .scheda-letture p { margin: .25rem 0 0; }
+  .scheda-lettura-meta { color: var(--seppia); }
+  .collegamenti button { background: transparent; border: 1px solid #ad8165; border-radius: 100vmax; padding: .35rem .7rem; }
+  .collegamenti button:hover { background: #e3c7a4; }
+
+  @keyframes solleva {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  @media (max-width: 960px) {
+    .pagina { width: min(100% - 2.25rem, 72rem); }
+    .barra nav { gap: .45rem; }
+    .barra a { min-width: 6.5rem; }
+  }
+
+  @media (max-width: 650px) {
+    .pagina { width: min(100% - 1.5rem, 72rem); }
+    .testata { padding-block: 1.2rem; }
+    .menu-inizio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+    .menu-inizio a { min-height: 5.5rem; padding-left: .72rem; }
+    .ambienti { justify-content: start; margin-inline: -.3rem; }
+    .scena-illustrata { aspect-ratio: auto; min-height: clamp(18rem, 82vw, 23rem); }
+    #labirinto .scena-immagine, #olimpo .scena-immagine { object-position: 80% 40%; }
+    #troia .scena-immagine { object-position: 70% top; }
+    #terra-degli-eroi .scena-immagine, #oltretomba .scena-immagine { object-position: 75% 40%; }
+    #il-mare-di-odisseo .scena-immagine { object-position: 82% top; }
+    .scena-testo { padding-block: 1.6rem; }
+    .scena-illustrata .scena-testo {
+      align-self: end;
+      padding-block: 2.5rem 1.8rem;
+      background: linear-gradient(transparent, #1b120ef2);
+    }
+    .progresso { margin-top: .62rem; }
+    .carta { min-height: 10.5rem; }
+    .barra { margin-top: .7rem; }
+    .barra nav { gap: .25rem; }
+    .barra a { flex-direction: column; flex: 1; gap: .1rem; min-width: 0; max-width: 6rem; padding: .3rem .2rem; font-size: .8rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>

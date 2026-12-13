@@ -7,7 +7,6 @@ const indiceAz = vistaIndice.querySelector<HTMLElement>('.indice-az')!;
 const ambienti = Array.from(document.querySelectorAll<HTMLElement>('[data-ambiente]'));
 const navAmbienti = document.querySelectorAll<HTMLAnchorElement>('[data-ambiente-link]');
 const navPrincipale = document.querySelectorAll<HTMLAnchorElement>('[data-navigazione]');
-const barra = document.querySelector<HTMLElement>('.barra')!;
 const contenuto = document.querySelector<HTMLElement>('#contenuto')!;
 const cerca = document.querySelector<HTMLInputElement>('#cerca')!;
 const pergamena = document.querySelector<HTMLDialogElement>('.pergamena')!;
@@ -40,9 +39,9 @@ function aggiornaScoperte() {
     const carte = Array.from(ambiente.querySelectorAll<HTMLButtonElement>('.carta'));
     const trovate = carte.filter((carta) => scoperte.has(carta.dataset.scheda!)).length;
     const stato = ambiente.querySelector<HTMLElement>('[data-progresso]')!;
-    const barra = ambiente.querySelector<HTMLElement>('[data-progresso-barra]')!;
+    const progresso = ambiente.querySelector<HTMLProgressElement>('progress')!;
     stato.textContent = `${trovate} su ${carte.length} scoperte`;
-    barra.style.width = carte.length ? `${100 * trovate / carte.length}%` : '0%';
+    progresso.value = trovate;
   });
 }
 
@@ -84,8 +83,6 @@ function mostraVista() {
     if (link.dataset.navigazione === vista) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  barra.hidden = vista === 'inizio';
-
   ambienti.forEach((ambiente) => {
     ambiente.hidden = ambiente.id !== ambienteAttivo;
   });
@@ -203,7 +200,6 @@ cerca.addEventListener('input', () => {
   filtra(vistaIndice);
 });
 window.addEventListener('hashchange', mostraVista);
-window.addEventListener('popstate', mostraVista);
 window.addEventListener('pagehide', () => scollegaNarrazione?.());
 window.addEventListener('storage', (event) => {
   if (event.key === chiaveScoperte || event.key === null) {

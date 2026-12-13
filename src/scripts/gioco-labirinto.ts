@@ -66,7 +66,7 @@ function mostraGomitolo(segmentiRimasti: number) {
 function fermaRiavvolgimento() {
   if (fotogrammaFilo !== undefined) window.cancelAnimationFrame(fotogrammaFilo);
   fotogrammaFilo = undefined;
-  puntaFilo.setAttribute('hidden', '');
+  puntaFilo.setAttribute('visibility', 'hidden');
 }
 
 function riavvolgiFilo(traccia: number[], finoA: number, durata: number, alTermine?: () => void) {
@@ -106,7 +106,7 @@ function riavvolgiFilo(traccia: number[], finoA: number, durata: number, alTermi
     mostraGomitolo(segmenti);
     puntaFilo.setAttribute('cx', String(punta.x));
     puntaFilo.setAttribute('cy', String(punta.y));
-    puntaFilo.removeAttribute('hidden');
+    puntaFilo.setAttribute('visibility', 'visible');
     fotogrammaFilo = window.requestAnimationFrame(disegnaFotogramma);
   }
 
@@ -120,7 +120,6 @@ function disegna() {
   const aperti = conclusa ? [] : passaggi(partita.teseo);
 
   posiziona(teseo, partita.teseo);
-  teseo.hidden = false;
   if (partita.minotauro !== null) posiziona(minotauro, partita.minotauro);
   minotauro.hidden = partita.minotauro === null;
 
