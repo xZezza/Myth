@@ -43,7 +43,7 @@ a { color: inherit; }
 }
 
 .testata h1 { margin: 0; }
-.testata img { width: clamp(10.5rem, 34vw, 14rem); height: auto; }
+.testata img { width: clamp(11.9rem, 41vw, 15.9rem); height: auto; }
 
 .pagina {
   width: min(100% - 3.5rem, 72rem);

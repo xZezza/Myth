@@ -1,6 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 60">
-  <path fill="#e39874" d="M2 8h10l13 31L38 8h11v1.5l-4 1.5v38l4 1.5V52H33v-1.5l5-1.5V15L24 48h-2L7 15v34l5 1.5V52H2v-1.5l3-1.5V11L2 9.5Z"/>
-  <g fill="#f4e2cb">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 92">
+  <defs>
+    <linearGradient id="argilla" x2=".28" y2="1">
+      <stop stop-color="#e0a37b"/>
+      <stop offset="1" stop-color="#b87551"/>
+    </linearGradient>
+    <path id="coccio" d="M11 17 77 10 133 12 213 6 312 10 334 22 327 40 342 55 327 74 266 80 200 77 135 85 60 79 20 70 9 54 16 36Z"/>
+    <clipPath id="taglio"><use href="#coccio"/></clipPath>
+  </defs>
+  <use href="#coccio" transform="translate(0 3)" fill="#7a4531"/>
+  <use href="#coccio" fill="url(#argilla)" stroke="#eca67e" stroke-width="1.15"/>
+  <g clip-path="url(#taglio)" fill="none" stroke="#42281f">
+    <path d="M0 24 113 20l98-2 139 1M-4 67l133 4 88-3 141-2" stroke-width="2.8"/>
+    <path d="m6 37 15 3 9-5m285 26 11 4 13-5" opacity=".52" stroke-width="1.4"/>
+  </g>
+  <g transform="translate(38 18) scale(.91)" fill="#2a1a14">
+    <path d="M2 8h10l13 31L38 8h11v1.5l-4 1.5v38l4 1.5V52H33v-1.5l5-1.5V15L24 48h-2L7 15v34l5 1.5V52H2v-1.5l3-1.5V11L2 9.5Z"/>
     <path d="M56 8h17v1.5l-4 1.6 10 18.5 10-18.5-4-1.6V8h12v1.5l-5 1.6-12 22v16l5 1.4V52H68v-1.5l5-1.5V33L60 11l-4-1.5Z"/>
     <path d="M105 8h39l1.5 10H144l-4.8-7H128v38l5 1.5V52h-17v-1.5l5-1.5V11h-10.2l-4.8 7h-1.5Z"/>
     <path d="M153 8h17v1.5l-5 1.5v16h23V11l-5-1.5V8h17v1.5l-5 1.5v38l5 1.5V52h-17v-1.5l5-1.5V30h-23v19l5 1.5V52h-17v-1.5l5-1.5V11l-5-1.5Z"/>
