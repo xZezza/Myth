@@ -4,7 +4,7 @@ genere: Dei
 ambienti: [Olimpo]
 fonti:
   - testo: Omero, Iliade, XVIII 368–467 e 478–617
-    url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0012.tlg001.perseus-eng3%3A18.368/
+    url: https://www.theoi.com/Text/HomerIliad18.html
   - testo: Esiodo, Opere e giorni, vv. 59–82
     url: https://www.theoi.com/Text/HesiodWorksDays.html
 collegamenti: [era, achille, ares, afrodite, pandora, omero]

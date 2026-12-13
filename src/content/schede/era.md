@@ -7,7 +7,7 @@ fonti:
     url: https://ftp.theoi.com/Text/HesiodTheogony.html
   - testo: 'Omero, Iliade, XIV, vv. 153–362'
     url: https://ftp.theoi.com/Text/HomerIliad14.html
-collegamenti: [zeus, afrodite, poseidone, apollo]
+collegamenti: [zeus, afrodite, poseidone, apollo, ares, efesto, eracle]
 lo_trovi_in: [Mythos, Troia]
 immagine:
   url: "/immagini/opere/era.jpg"

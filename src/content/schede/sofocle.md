@@ -4,7 +4,7 @@ genere: Autori
 ambienti: []
 fonti:
   - testo: Sofocle, Edipo re, vv. 1–150 e 1110–1285
-    url: https://atlas.perseus.tufts.edu/library/urn%3Acts%3AgreekLit%3Atlg0011.tlg004.perseus-eng2/
+    url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0011.tlg004.perseus-eng2/card%3A1/
   - testo: Sofocle, Edipo a Colono, vv. 1–116 e 1500–1666
     url: https://www-current.chs.harvard.edu/primary-source/sophocles-oedipus-at-colonus-sb/
 collegamenti: [edipo, teseo, apollodoro]

@@ -4,7 +4,7 @@ genere: Dei
 ambienti: [Oltretomba]
 fonti:
   - testo: Omero, Iliade, XV 185–193
-    url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0012.tlg001.perseus-eng3%3A15.185/
+    url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0012.tlg001.butlernagy2020-eng2%3A15.184/
   - testo: Inno omerico a Demetra, vv. 1–32 e 334–374
     url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0013.tlg002.perseus-eng2/card%3A1/
   - testo: Pseudo-Apollodoro, Biblioteca, II 5, 12

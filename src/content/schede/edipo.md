@@ -6,7 +6,7 @@ fonti:
   - testo: Pseudo-Apollodoro, Biblioteca, III 5, 7–8
     url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0548.tlg001.perseus-eng2%3A3.5/
   - testo: Sofocle, Edipo re, vv. 711–833 e 1110–1285
-    url: https://atlas.perseus.tufts.edu/library/urn%3Acts%3AgreekLit%3Atlg0011.tlg004.perseus-eng2/
+    url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0011.tlg004.perseus-eng2/card%3A1/
 collegamenti: [sofocle, apollodoro]
 lo_trovi_in: [Eroi]
 immagine:

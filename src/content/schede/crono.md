@@ -5,7 +5,7 @@ ambienti: [Le origini]
 fonti:
   - testo: 'Esiodo, Teogonia, vv. 154–182 e 453–500'
     url: https://ftp.theoi.com/Text/HesiodTheogony.html
-collegamenti: [gea, zeus, era, poseidone, demetra, esiodo]
+collegamenti: [gea, urano, zeus, era, poseidone, ade, demetra, esiodo]
 lo_trovi_in: [Mythos]
 immagine:
   url: "/immagini/opere/crono.jpg"

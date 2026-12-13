@@ -11,7 +11,7 @@ fonti:
     url: https://www.theoi.com/Text/HomerIliad24.html
   - testo: "Igino, Fabulae, 107"
     url: https://lingualatina.github.io/texts/browsable/hyginus/107a/
-collegamenti: [ettore, omero, atena]
+collegamenti: [ettore, omero, atena, efesto]
 lo_trovi_in: [Troia]
 immagine:
   url: /immagini/opere/achille.jpg

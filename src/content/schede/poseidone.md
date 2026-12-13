@@ -9,7 +9,7 @@ fonti:
     url: https://ftp.theoi.com/Text/HomerOdyssey9.html
   - testo: 'Omero, Odissea, V, vv. 282–332'
     url: https://ftp.theoi.com/Text/HomerOdyssey5.html
-collegamenti: [zeus, polifemo, odisseo, atena]
+collegamenti: [zeus, ade, polifemo, odisseo, atena, medusa]
 lo_trovi_in: [Mythos, Odissea]
 immagine:
   url: "/immagini/opere/poseidone.jpg"

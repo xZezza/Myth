@@ -9,7 +9,7 @@ fonti:
     url: https://ftp.theoi.com/Text/DiodorusSiculus4D.html#61
   - testo: "Esiodo, Teogonia, 947–949"
     url: https://ftp.theoi.com/Text/HesiodTheogony.html
-collegamenti: [zeus, era, ermes, arianna, teseo, esiodo, apollodoro]
+collegamenti: [zeus, era, ermes, efesto, arianna, teseo, esiodo, apollodoro]
 lo_trovi_in: [Mythos]
 immagine:
   url: /immagini/opere/arianna.jpg

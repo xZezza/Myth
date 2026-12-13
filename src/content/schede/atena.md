@@ -9,7 +9,7 @@ fonti:
     url: https://ftp.theoi.com/Text/HomerIliad5.html
   - testo: 'Omero, Odissea, V, vv. 1–42'
     url: https://ftp.theoi.com/Text/HomerOdyssey5.html
-collegamenti: [zeus, gea, odisseo]
+collegamenti: [zeus, gea, ares, efesto, medusa, perseo, odisseo]
 lo_trovi_in: [Mythos, Troia, Odissea]
 immagine:
   url: "/immagini/opere/atena.jpg"

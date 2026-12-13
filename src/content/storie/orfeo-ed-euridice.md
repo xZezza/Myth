@@ -2,7 +2,8 @@
 titolo: Orfeo ed Euridice
 sommario: Un musicista ottiene di riportare la sua sposa tra i vivi a una sola condizione.
 ambiente: Oltretomba
-collegamenti: [persefone, ovidio]
+copertina: orfeo-ed-euridice
+collegamenti: [orfeo-ed-euridice, ade, persefone, ovidio]
 fonti:
   - testo: "Ovidio, Metamorfosi, 10.1–77"
     url: https://ftp.theoi.com/Text/OvidMetamorphoses10.html

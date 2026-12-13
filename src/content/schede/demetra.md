@@ -5,7 +5,7 @@ ambienti: [Olimpo, Oltretomba]
 fonti:
   - testo: 'Inno omerico a Demetra, vv. 1–89 e 305–473'
     url: https://ftp.theoi.com/Text/HomericHymns1.html
-collegamenti: [persefone, zeus, ermes]
+collegamenti: [persefone, ade, zeus, ermes]
 lo_trovi_in: [Mythos]
 immagine:
   url: "/immagini/opere/demetra.jpg"

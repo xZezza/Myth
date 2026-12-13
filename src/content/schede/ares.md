@@ -6,7 +6,7 @@ fonti:
   - testo: Omero, Iliade, V 846–909
     url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0012.tlg001.perseus-eng3%3A5.864/
   - testo: Omero, Odissea, VIII 266–366
-    url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0012.tlg002.perseus-eng3%3A8.266/
+    url: https://www.theoi.com/Text/HomerOdyssey8.html
 collegamenti: [zeus, era, atena, efesto, afrodite, omero]
 lo_trovi_in: [Mythos]
 immagine:

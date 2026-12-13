@@ -2,7 +2,8 @@
 titolo: Il vaso di Pandora
 sommario: Zeus manda a Epimeteo un dono che cambierà la vita dei mortali.
 ambiente: Le origini
-collegamenti: [prometeo, zeus, ermes, esiodo]
+copertina: pandora
+collegamenti: [pandora, prometeo, zeus, efesto, ermes, esiodo]
 fonti:
   - testo: "Esiodo, Opere e giorni, 42–105"
     url: https://ftp.theoi.com/Text/HesiodWorksDays.html

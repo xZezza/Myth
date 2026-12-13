@@ -18,4 +18,4 @@ immagine:
   fonte: https://commons.wikimedia.org/wiki/File:Medeia_child_Louvre_K300.jpg
 ---
 
-Medea, figlia del re di Colchide, aiuta Giasone a impadronirsi del vello d’oro e parte con lui. Nella tragedia di Euripide li ritroviamo a Corinto, dove Giasone decide di sposare la figlia del re Creonte. Medea fa arrivare alla nuova sposa doni avvelenati che uccidono lei e il padre. Poi uccide i figli avuti da Giasone. Quando lui accorre, Medea gli sfugge sul carro che le ha dato il Sole, suo nonno.
+Medea, figlia del re di Colchide, aiuta Giasone a impadronirsi del vello d’oro e parte con lui. Nella tragedia di Euripide li ritroviamo a Corinto, dove Giasone l’ha lasciata per sposare la figlia del re Creonte. Medea fa arrivare alla nuova sposa doni avvelenati che uccidono lei e il padre. Poi uccide i figli avuti da Giasone. Quando lui accorre, Medea gli sfugge sul carro che le ha dato il Sole, suo nonno.

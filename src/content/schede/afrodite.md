@@ -9,7 +9,7 @@ fonti:
     url: https://www.theoi.com/Text/HomerIliad3.html
   - testo: "Omero, Iliade, V, vv. 129–132 e 370–383"
     url: https://www.theoi.com/Text/HomerIliad5.html
-collegamenti: [crono, esiodo, paride, elena, zeus]
+collegamenti: [urano, crono, esiodo, paride, elena, zeus, ares, efesto, atalanta]
 lo_trovi_in: [Mythos, Troia]
 immagine:
   url: /immagini/opere/afrodite.jpg

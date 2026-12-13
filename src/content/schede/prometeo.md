@@ -5,7 +5,7 @@ ambienti: [Le origini, Olimpo]
 fonti:
   - testo: 'Esiodo, Teogonia, vv. 507–569'
     url: https://ftp.theoi.com/Text/HesiodTheogony.html
-collegamenti: [zeus, esiodo]
+collegamenti: [zeus, pandora, eracle, esiodo]
 lo_trovi_in: [Mythos]
 immagine:
   url: "/immagini/opere/prometeo.jpg"

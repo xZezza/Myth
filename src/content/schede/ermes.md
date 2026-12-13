@@ -7,7 +7,7 @@ fonti:
     url: https://www.theoi.com/Text/HomericHymns2.html
   - testo: "Omero, Odissea, XXIV, vv. 1–14"
     url: https://www.theoi.com/Text/HomerOdyssey24.html
-collegamenti: [apollo, zeus, odisseo]
+collegamenti: [apollo, zeus, odisseo, pandora, ade, eracle]
 lo_trovi_in: [Mythos]
 immagine:
   url: /immagini/opere/ermes.jpg

@@ -7,7 +7,7 @@ fonti:
     url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0013.tlg002.perseus-eng2/card%3A1/
   - testo: Ovidio, Metamorfosi, V 533–571
     url: https://ftp.theoi.com/Text/OvidMetamorphoses5.html
-collegamenti: [demetra, zeus, ermes, ovidio]
+collegamenti: [demetra, ade, zeus, ermes, orfeo-ed-euridice, ovidio]
 lo_trovi_in: [Mythos]
 immagine:
   url: /immagini/opere/persefone.jpg

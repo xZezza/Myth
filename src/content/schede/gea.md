@@ -5,7 +5,7 @@ ambienti: [Le origini]
 fonti:
   - testo: 'Esiodo, Teogonia, vv. 116–182 e 463–491'
     url: https://ftp.theoi.com/Text/HesiodTheogony.html
-collegamenti: [caos, crono, zeus, esiodo]
+collegamenti: [caos, urano, crono, zeus, esiodo]
 lo_trovi_in: [Mythos]
 immagine:
   url: "/immagini/opere/gea.jpg"

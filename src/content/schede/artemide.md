@@ -5,7 +5,7 @@ ambienti: [Olimpo]
 fonti:
   - testo: "Pseudo-Apollodoro, Biblioteca, III, 4, 4"
     url: https://www.theoi.com/Text/Apollodorus3.html
-collegamenti: [apollo, zeus]
+collegamenti: [apollo, zeus, atalanta]
 lo_trovi_in: [Mythos]
 immagine:
   url: /immagini/opere/artemide.jpg

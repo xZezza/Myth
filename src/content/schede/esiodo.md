@@ -7,7 +7,7 @@ fonti:
     url: https://www.theoi.com/Text/HesiodTheogony.html
   - testo: Esiodo, Opere e giorni, vv. 27–41 e 42–105
     url: https://www.theoi.com/Text/HesiodWorksDays.html
-collegamenti: [caos, gea, crono, zeus, prometeo, omero]
+collegamenti: [caos, gea, urano, crono, zeus, prometeo, pandora, omero]
 lo_trovi_in: [Mythos]
 immagine:
   url: /immagini/opere/esiodo.jpg

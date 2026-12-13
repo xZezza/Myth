@@ -5,7 +5,7 @@ ambienti: [Olimpo]
 fonti:
   - testo: 'Esiodo, Teogonia, vv. 453–506, 617–735 e 881–885'
     url: https://ftp.theoi.com/Text/HesiodTheogony.html
-collegamenti: [crono, gea, era, poseidone, demetra, prometeo, atena]
+collegamenti: [crono, gea, era, poseidone, ade, demetra, prometeo, pandora, atena]
 lo_trovi_in: [Mythos]
 immagine:
   url: "/immagini/opere/crono.jpg"

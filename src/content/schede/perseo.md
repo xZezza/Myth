@@ -5,7 +5,7 @@ ambienti: [Terra degli eroi]
 fonti:
   - testo: Pseudo-Apollodoro, Biblioteca, II 4, 1–4
     url: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0548.tlg001.perseus-eng2%3A2.4/
-collegamenti: [zeus, atena, ermes, apollodoro]
+collegamenti: [medusa, zeus, atena, ermes, ade, apollodoro]
 lo_trovi_in: [Eroi]
 immagine:
   url: /immagini/opere/perseo.jpg

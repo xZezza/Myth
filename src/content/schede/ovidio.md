@@ -11,7 +11,7 @@ fonti:
     url: https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi0959.phi006.perseus-eng3%3A4/
   - testo: Ovidio, Metamorfosi, VIII 176–235
     url: https://www.theoi.com/Text/OvidMetamorphoses8.html
-collegamenti: [apollo, arianna, perseo, persefone]
+collegamenti: [apollo, arianna, perseo, persefone, medusa, orfeo-ed-euridice]
 lo_trovi_in: [Mythos]
 immagine:
   url: /immagini/opere/ovidio.jpg

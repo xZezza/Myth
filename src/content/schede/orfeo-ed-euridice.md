@@ -6,7 +6,7 @@ fonti:
   - testo: Ovidio, Metamorfosi, X 1–77
     url: https://www.theoi.com/Text/OvidMetamorphoses10.html
   - testo: Virgilio, Georgiche, IV 453–527
-    url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0057:book=4:card=453
+    url: https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi0690.phi002.perseus-eng2%3A4/
 collegamenti: [ade, persefone, giasone, ovidio]
 lo_trovi_in: [Eroi]
 immagine:
