@@ -81,8 +81,8 @@ const menu = [
           <div class="inizio-testo">
             <h2 id="titolo-inizio" tabindex="-1">Le origini</h2>
             <div class="inizio-azioni">
-              <a class="inizio-visita inizio-gioco" data-navigazione="gioco" href="#filo-di-arianna">Gioca al Labirinto <span aria-hidden="true">→</span></a>
-              <a class="inizio-visita" data-ambiente-link href="#le-origini">Visita le Origini <span aria-hidden="true">→</span></a>
+              <a class="inizio-visita inizio-gioco" data-navigazione="gioco" href="#filo-di-arianna">Gioca al Labirinto</a>
+              <a class="inizio-visita" data-ambiente-link href="#le-origini">Visita le Origini</a>
             </div>
           </div>
         </div>
@@ -91,7 +91,6 @@ const menu = [
             <a href={href} data-navigazione={vista}>
               <span class="menu-inizio-titolo">{titolo}</span>
               <span class="menu-inizio-descrizione">{descrizione}</span>
-              <span class="menu-inizio-freccia" aria-hidden="true">→</span>
             </a>
           ))}
         </nav>
@@ -528,7 +527,6 @@ const menu = [
   .inizio-visita {
     display: inline-flex;
     align-items: center;
-    gap: .65rem;
     min-height: 2.75rem;
     padding: .35rem .85rem;
     border: 1px solid var(--ambra);
@@ -543,12 +541,11 @@ const menu = [
   .inizio-gioco:hover { background: #ffdbb6; }
   .menu-inizio { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: .9rem; }
   .menu-inizio a {
-    position: relative;
     display: grid;
     align-content: start;
     gap: .28rem;
     min-height: 6.5rem;
-    padding: .78rem 2rem .78rem .9rem;
+    padding: .78rem .9rem;
     border: 1px solid var(--bordo);
     border-radius: .3rem;
     background: linear-gradient(145deg, #30201a, var(--pannello));
@@ -557,7 +554,6 @@ const menu = [
   .menu-inizio a:hover { border-color: var(--rame); }
   .menu-inizio-titolo { font: 400 clamp(1.15rem, 2.5vw, 1.7rem)/1.12 var(--titoli); }
   .menu-inizio-descrizione { color: var(--secondario); font-size: .85rem; line-height: 1.35; }
-  .menu-inizio-freccia { position: absolute; inset: .72rem .72rem auto auto; color: var(--ambra); }
 
   #troia .scena-immagine, #il-mare-di-odisseo .scena-immagine { object-position: center top; }
 
@@ -907,7 +903,7 @@ const menu = [
     .pagina { width: min(100% - 1.5rem, 72rem); }
     .testata { padding-block: 1.2rem; }
     .menu-inizio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
-    .menu-inizio a { min-height: 5.5rem; padding-left: .72rem; }
+    .menu-inizio a { min-height: 5.5rem; padding-inline: .72rem; }
     .ambienti { justify-content: start; margin-inline: -.3rem; }
     .scena-illustrata { aspect-ratio: auto; min-height: clamp(18rem, 82vw, 23rem); }
     #labirinto .scena-immagine, #olimpo .scena-immagine { object-position: 80% 40%; }
