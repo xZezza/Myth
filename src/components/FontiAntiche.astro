@@ -1,0 +1,12 @@
+---
+interface Props {
+  fonti: { testo: string; url: string }[];
+}
+
+const { fonti } = Astro.props;
+---
+
+<h3>Fonti antiche</h3>
+<ul>
+  {fonti.map(({ testo, url }) => <li><a href={url}>{testo}</a></li>)}
+</ul>

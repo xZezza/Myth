@@ -1,0 +1,73 @@
+---
+import { direzioni, larghezza, mappa, puntoGomitolo } from '../lib/gioco-labirinto';
+import { ritrattoPer } from '../lib/ritratti';
+import Gomitolo from './Gomitolo.astro';
+import '../styles/gioco-labirinto.css';
+
+const arianna = ritrattoPer('arianna');
+const pedine = [
+  { nome: 'Teseo', id: 'teseo', ritratto: ritrattoPer('teseo') },
+  { nome: 'Minotauro', id: 'minotauro', ritratto: ritrattoPer('minotauro') },
+];
+---
+
+<section class="gioco-labirinto" id="filo-di-arianna" data-vista="gioco" aria-labelledby="titolo-gioco" hidden>
+  <h2 id="titolo-gioco" tabindex="-1">Il filo di Arianna</h2>
+
+  <div class="gioco-intro" data-gioco-intro>
+    {arianna && <img src={arianna.url} alt={arianna.alt} width="560" height="700" loading="lazy" />}
+    <div class="gioco-intro-testo">
+      <p>Arianna affida a Teseo un gomitolo. Lega il filo all’ingresso e raggiungi il centro. Da lì avrai un breve vantaggio, poi il Minotauro ti inseguirà anche se ti fermi.</p>
+      <div class="gioco-azioni">
+        <button class="gioco-pulsante" type="button" data-avvia-gioco>Prendi il gomitolo</button>
+        <a class="gioco-salta" href="#inizio" data-navigazione="inizio">Salta e vai al menu</a>
+      </div>
+      <p class="gioco-fonte">Gioco ispirato all’<a href="https://ftp.theoi.com/Text/ApollodorusE.html">Epitome di Pseudo-Apollodoro, 1.8–9</a>.</p>
+    </div>
+  </div>
+
+  <div class="gioco-area" data-gioco-area tabindex="-1" hidden>
+    <div class="gioco-mappa" data-gioco-mappa style={`--colonne: ${larghezza}; --righe: ${mappa.length}`} aria-hidden="true">
+      {mappa.flatMap((riga, y) => Array.from(riga, (segno, x) => (
+        <div class="gioco-casella" data-casella={y * larghezza + x} data-terreno={segno}></div>
+      )))}
+      <svg class="gioco-filo" viewBox={`0 0 ${larghezza} ${mappa.length}`} fill="none">
+        <polyline data-filo points="" />
+        <circle data-punta-filo r=".13" fill="#ffd3a0" hidden />
+        <Gomitolo id="gomitolo-labirinto" x={puntoGomitolo.x - 0.56} y={puntoGomitolo.y - 0.56} lato={1.12} />
+      </svg>
+      {pedine.map(({ nome, id, ritratto }) => (
+        <span class={`gioco-pedina gioco-pedina-${id}`} data-pedina={id} title={nome} hidden>
+          <span class="gioco-segnalino">
+            {ritratto ? <img src={ritratto.url} alt="" width="40" height="40" loading="lazy" /> : nome[0]}
+          </span>
+        </span>
+      ))}
+    </div>
+
+    <div class="gioco-comandi" data-comandi>
+      <p class="gioco-obiettivo" data-obiettivo aria-live="polite">Raggiungi il centro.</p>
+      <p class="gioco-stato" role="status" data-stato-gioco></p>
+      <div class="gioco-frecce" role="group" aria-label="Muovi Teseo">
+        {Object.entries(direzioni).map(([tasto, { nome, simbolo }]) => (
+          <button type="button" data-direzione={tasto} aria-label={`Vai ${nome}`}>{simbolo}</button>
+        ))}
+      </div>
+      <p class="gioco-istruzioni">Usa le frecce o tocca una casella vicina.</p>
+    </div>
+
+    <div class="gioco-esito" data-esito hidden>
+      <div class="gioco-gomitolo" data-gomitolo-finale hidden><Gomitolo id="gomitolo-finale" /></div>
+      <h3 data-titolo-esito tabindex="-1"></h3>
+      <p data-testo-esito></p>
+      <div class="gioco-azioni">
+        <button class="gioco-pulsante" type="button" data-scheda="arianna" data-premio hidden>Apri la scheda di Arianna</button>
+        <button type="button" data-riprova>Rigioca</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/gioco-labirinto';
+</script>

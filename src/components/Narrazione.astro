@@ -1,0 +1,18 @@
+---
+interface Props {
+  audio?: string;
+  etichetta?: string;
+}
+
+const { audio, etichetta = 'Ascolta la storia' } = Astro.props;
+---
+
+<div class="narrazione" role="group" aria-label="Lettura ad alta voce" data-narrazione>
+  <button type="button" data-ascolta>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2.5-8a7 7 0 0 1 0 10"/></svg>
+    <span>{etichetta}</span>
+  </button>
+  <button type="button" data-interrompi hidden>Interrompi</button>
+  <p role="status" data-stato-narrazione></p>
+  {audio && <audio src={audio} preload="none" data-audio-racconto hidden></audio>}
+</div>

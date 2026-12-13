@@ -1,0 +1,14 @@
+---
+import { generi } from '../lib/catalogo';
+
+const { autoriNellIndice = false } = Astro.props as { autoriNellIndice?: boolean };
+---
+
+<div class="filtri" role="group" aria-label="Filtra per genere">
+  <button type="button" data-genere="" aria-pressed="true">Tutti</button>
+  {generi.map((genere) => genere === 'Autori' && autoriNellIndice ? (
+    <a href="#autori" data-indice-autori>Autori</a>
+  ) : (
+    <button type="button" data-genere={genere} aria-pressed="false">{genere}</button>
+  ))}
+</div>

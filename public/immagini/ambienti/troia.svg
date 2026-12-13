@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" fill="none">
+  <defs>
+    <linearGradient id="fondo"><stop stop-color="#201611"/><stop offset=".73" stop-color="#3c2319"/><stop offset="1" stop-color="#201611"/></linearGradient>
+    <pattern id="grana" width="43" height="37" patternUnits="userSpaceOnUse"><path d="M8 6h.4m18 21h.5m13-14h.3M20 15h.5M2 33h.7" stroke="#efad7d" opacity=".18"/></pattern>
+    <pattern id="pietra" width="62" height="25" patternUnits="userSpaceOnUse"><path d="M0 1h62m-62 12h62M16 1v12m32 0v12" stroke="#d99166" stroke-opacity=".45"/></pattern>
+  </defs>
+  <path d="M0 0h900v340H0z" fill="url(#fondo)"/>
+  <path d="M0 0h900v340H0z" fill="url(#grana)"/>
+  <circle cx="609" cy="118" r="82" stroke="#a56546" opacity=".62"/>
+  <circle cx="609" cy="118" r="90" stroke="#a56546" stroke-dasharray="1.5 5" opacity=".62"/>
+  <path d="M585 249V139h18v-26h18v16h15v-16h17v36h39V91h19v-20h16v18h20V71h17v20h17v64h22v-21h17v17h17v-17h16v23h19v92z" fill="#4e2c21" stroke="#a26346" stroke-width="2"/>
+  <path d="M585 249V139h18v-26h18v16h15v-16h17v36h39V91h19v-20h16v18h20V71h17v20h17v64h22v-21h17v17h17v-17h16v23h19v92z" fill="url(#pietra)"/>
+  <path d="M709 248v-36a28 28 0 0 1 56 0v36zm17-120v-16h12v16zm30 0v-16h12v16z" fill="#27170f" stroke="#b57352" stroke-width="2"/>
+  <path d="M276 267c54 10 121 14 177 10m183 1c82-8 160-8 238 0" stroke="#95593e" stroke-width="2"/>
+  <g fill="#cf8058" stroke="#de986d" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M424 260h248v13H424z"/>
+    <path d="M453 260l16-53c2-6-1-16-5-18-16-9-21-24-13-38 13-22 32-24 53-18l63 11c9-23 22-55 44-73l3-21 15 15 20-6 20 13 34 42-12 12-33-11-18-12-18 15c-2 18-4 37-14 49-5 8-12 19-10 32l12 62h-22l-21-60-67-9-27 68Z"/>
+    <path d="M454 164c-26-15-41-12-56 1-10 9-19 15-35 11 6 15 24 19 41 8 19-13 30-15 46-8z"/>
+    <circle cx="470" cy="273" r="21"/><circle cx="615" cy="273" r="21"/>
+  </g>
+  <g stroke="#50291d" stroke-width="2.7" stroke-linecap="round">
+    <path d="M475 151c41 10 74 15 110 13m-119 3c45 13 84 16 113 13m15-31c10-22 23-47 42-59m14-13 13 8m-7 12h4m25 19 8 2m-78-44c-17 11-39 40-48 67M494 195l-17 50m102-50 21 52"/>
+    <path d="M470 258v30m-15-15h30m-25-10 20 20m0-20-20 20m155-25v30m-15-15h30m-25-10 20 20m0-20-20 20"/>
+  </g>
+  <path d="M326 111h74m-51 8h90m342-67h69m-42 8h29m-513 80v14m-7-7h14" stroke="#ba7654" opacity=".72"/>
+</svg>

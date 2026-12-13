@@ -1,0 +1,34 @@
+---
+interface Props {
+  id: string;
+  x?: number;
+  y?: number;
+  lato?: number;
+}
+
+const { id, x, y, lato } = Astro.props;
+const contorno = 'M9 33C9 20 19 10 32 10c13-1 24 9 25 22 1 11-7 21-19 23C24 58 11 49 9 33Z';
+---
+
+<svg {id} {x} {y} width={lato} height={lato} viewBox="0 0 64 64" aria-hidden="true">
+  <defs>
+    <radialGradient id={`${id}-lana`} cx=".35" cy=".24" r=".78">
+      <stop offset="0" stop-color="#f1a184" />
+      <stop offset=".48" stop-color="#c74939" />
+      <stop offset="1" stop-color="#762827" />
+    </radialGradient>
+    <clipPath id={`${id}-sagoma`}>
+      <path d={contorno} />
+    </clipPath>
+  </defs>
+  <ellipse cx="33" cy="54" rx="25" ry="5" fill="#1e110b" opacity=".55" />
+  <g data-lana-gomitolo>
+    <path d={contorno} fill={`url(#${id}-lana)`} stroke="#63241f" stroke-width="1.5" />
+    <g clip-path={`url(#${id}-sagoma)`} fill="none" stroke-linecap="round">
+      <path d="M4 35Q21 10 49 19M5 41Q26 12 55 21M9 46Q31 18 58 25M15 50Q39 23 62 30M19 54Q40 30 63 35M27 58Q46 38 63 40M19 13Q46 21 55 48M25 10Q51 17 58 44" stroke="#7a2c2a" stroke-width="2.3" />
+      <path d="M5 33Q21 10 47 17M6 38Q25 12 52 19M10 44Q31 18 56 23M15 48Q40 22 60 28M21 52Q40 28 62 33M30 56Q48 37 62 39" stroke="#ffb397" stroke-width="1.2" opacity=".85" />
+      <path d="M8 23Q29 28 45 52M12 19Q37 28 50 51M15 16Q41 25 53 49" stroke="#9b362e" stroke-width="3.4" />
+      <path d="M8 21Q30 27 46 51M12 17Q37 26 51 49M17 15Q43 25 54 46" stroke="#f68d73" stroke-width="1.25" />
+    </g>
+  </g>
+</svg>

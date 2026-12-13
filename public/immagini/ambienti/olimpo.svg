@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" fill="none">
+  <defs>
+    <linearGradient id="fondo"><stop stop-color="#201611"/><stop offset=".68" stop-color="#3b241a"/><stop offset="1" stop-color="#241912"/></linearGradient>
+    <pattern id="grana" width="43" height="37" patternUnits="userSpaceOnUse"><path d="M8 6h.4m18 21h.5m13-14h.3M20 15h.5M2 33h.7" stroke="#efad7d" opacity=".18"/></pattern>
+  </defs>
+  <path d="M0 0h900v340H0z" fill="url(#fondo)"/>
+  <path d="M0 0h900v340H0z" fill="url(#grana)"/>
+  <g stroke="#ad6448" opacity=".56">
+    <circle cx="572" cy="143" r="103"/><circle cx="572" cy="143" r="112" stroke-dasharray="1.5 5"/>
+    <path d="M203 267 339 152l44 43 85-98 105 141 102-125 46 42 55-55 124 146M306 222l33-28 21 21 22-19m61-68 25 15 23-8m160 9 25 16 22-16m49-16 29 15 24-13"/>
+    <path d="M297 99h103m-78 7h62m292-37h120m-91 9h68m-40 127h123m-99 8h55M231 283h621"/>
+  </g>
+  <g fill="#cc8058" stroke="#dc966d" stroke-width="2" stroke-linejoin="round">
+    <path d="m622 134 30-23 15 8-9 112h19v12H565v-13h44z"/>
+    <path d="M652 239h14v46h-14zm-66 2h12v44h-12z"/>
+    <path d="M574 119c-19 0-33 13-43 28l-40-19-8-17-10-3 4 23 50 35c8 3 13 0 26-8l-5 27-45 8c-10 2-14 11-13 20l4 45-20 11c-8 5-5 10 3 10h40c7 0 9-4 8-10l-5-49 33 0 36 27 33-17-18-52v-36c-1-10-11-20-30-23Z"/>
+    <path d="M559 112c-6 0-13-5-13-11l2-15-8-5 9-11c1-17 11-30 28-31 15-1 25 8 28 20 3 12-3 26-10 33v28l-21 8-11-8 4-12Z"/>
+  </g>
+  <g stroke="#392018" stroke-width="2.3" stroke-linecap="round">
+    <path d="M554 68c9-1 16-6 18-15m-20 43c15 5 24 0 33-10m-27-8h6m11-24c17-3 24 20 13 31m-18 10c7-4 12-9 16-14m-14 52c7 5 17 9 19 24m-35-7c4 15 18 21 30 24m-34 11c18 2 35 10 48 23m-68 1 26-7 58 34m-113-21 8 41m140-124-8 89m-59 1h67"/>
+  </g>
+  <path d="m471 78-29 47 23-2-9 30 36-47-23 2 11-31Z" fill="#f6bb85" stroke="#e3a471" stroke-width="1.5"/>
+  <g stroke="#c7835e">
+    <path d="M315 276c33-16 83-12 116 0m264 0c48-18 83-16 125 0"/>
+    <path d="M398 66v14m-7-7h14m351 47v16m-8-8h16m-24 118v13m-6-6h12"/>
+  </g>
+</svg>

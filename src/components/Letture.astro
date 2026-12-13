@@ -1,0 +1,75 @@
+---
+import { dopoFry, type Lettura } from '../lib/letture';
+
+const testiAntichi: Lettura[] = [
+  {
+    autore: 'Omero', id: 'omero', titolo: 'Odissea', passo: 'Libro XII',
+    motivo: 'Per leggere il canto delle Sirene e il passaggio tra Scilla e Cariddi.',
+    edizione: 'Traduzione di Ippolito Pindemonte',
+    url: 'https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XII',
+  },
+  {
+    autore: 'Omero', id: 'omero', titolo: 'Iliade', passo: 'Libro XXIV',
+    motivo: 'Per l’incontro tra Priamo e Achille e il funerale di Ettore.',
+    edizione: 'Traduzione di Vincenzo Monti',
+    url: 'https://it.wikisource.org/wiki/Iliade_(Monti)/Libro_XXIV',
+  },
+  {
+    autore: 'Esiodo', id: 'esiodo', titolo: 'Opere e giorni', passo: 'Prometeo e Pandora',
+    motivo: 'Per leggere insieme il furto del fuoco e l’apertura del vaso.',
+    edizione: 'Traduzione di Ettore Romagnoli',
+    url: 'https://it.wikisource.org/wiki/Le_opere_e_i_giorni_(Esiodo_-_Romagnoli)/Prometeo_e_Pandora',
+  },
+  {
+    autore: 'Ovidio', id: 'ovidio', titolo: 'Metamorfosi', passo: 'Libro VIII',
+    motivo: 'Per seguire la corona di Arianna, subito prima del volo di Dedalo e Icaro.',
+    edizione: 'Edizione a cura di Piero Bernardini Marzolla, Einaudi',
+    url: 'https://opac.bibliotecauniversitaria.pi.it/bid/RAV0199388',
+    schedaEdizione: true,
+  },
+  {
+    autore: 'Sofocle', id: 'sofocle', titolo: 'Edipo re', passo: 'Dal prologo',
+    motivo: 'Per seguire l’indagine di Edipo, da come comincia a ciò che scopre su di sé.',
+    edizione: 'Traduzione di Ettore Romagnoli',
+    url: 'https://it.wikisource.org/wiki/Edipo_re_(Sofocle_-_Romagnoli)',
+  },
+  {
+    autore: 'Pseudo-Apollodoro', id: 'apollodoro', titolo: 'Biblioteca', passo: 'Epitome, 1.8–13',
+    motivo: 'Per confrontare il racconto del filo di Arianna e della fuga di Dedalo con quello di Ovidio.',
+    edizione: 'Traduzione italiana e commento, Adelphi',
+    url: 'https://www.adelphi.it/libro/9788845911552',
+    schedaEdizione: true,
+  },
+];
+
+const sezioni = [
+  { id: 'dopo-fry', titolo: 'Dopo Stephen Fry', voci: dopoFry },
+  { id: 'testi-antichi', titolo: 'Dai testi antichi', voci: testiAntichi },
+];
+---
+
+<section class="letture" id="letture" data-vista="letture" aria-labelledby="titolo-letture" hidden>
+  <h2 id="titolo-letture" tabindex="-1">Consigli di lettura</h2>
+  {sezioni.map(({ id, titolo, voci }) => (
+    <section class="letture-sezione" aria-labelledby={id}>
+      <h3 id={id}>{titolo}</h3>
+      <ul class="letture-elenco">
+        {voci.map(({ autore, id, titolo, passo, motivo, edizione, url, schedaEdizione, fonteAntica }) => (
+          <li class="lettura">
+            <h4><cite>{titolo}</cite></h4>
+            <p class="lettura-meta">
+              {id ? <button type="button" data-scheda={id}>{autore}</button> : autore}
+              {passo && <span> · {passo}</span>}
+            </p>
+            <p>{motivo}</p>
+            {fonteAntica && <p class="lettura-meta"><a href={fonteAntica.url}>{fonteAntica.testo}</a></p>}
+            <a href={url} aria-label={`${schedaEdizione ? 'Vedi l’edizione' : 'Leggi online'} di ${titolo}`}>
+              {schedaEdizione ? 'Vedi l’edizione' : 'Leggi online'}
+            </a>
+            <small>{edizione}</small>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</section>
