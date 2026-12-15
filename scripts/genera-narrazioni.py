@@ -33,6 +33,25 @@ def paragrafi_da_leggere(file):
     return [' '.join(testo.split()) for testo in racconto.strip().split('\n\n') if testo.strip()]
 
 
+def narra(sintesi, paragrafi):
+    audio = []
+    for paragrafo in paragrafi:
+        frasi = re.split(r'(?<=[.!?…])\s+', paragrafo)
+        ultima = len(frasi) - 1
+        for indice, frase in enumerate(frasi):
+            velocita = 0.90 if indice in (0, ultima) else 0.96
+            voce, frequenza = sintesi.create(frase, voice='if_sara', lang='it', speed=velocita)
+            audio.append(voce)
+            if indice == ultima:
+                pausa = 0.40
+            elif indice in (0, ultima - 1):
+                pausa = 0.32
+            else:
+                pausa = 0.24
+            audio.append(np.zeros(round(frequenza * pausa), dtype=voce.dtype))
+    return np.concatenate(audio), frequenza
+
+
 def main():
     argomenti = argparse.ArgumentParser(description=__doc__)
     argomenti.add_argument('modelli', type=Path, help='Cartella dei file Kokoro v1.0')
@@ -59,14 +78,16 @@ def main():
         wav = Path(cartella) / 'voce.wav'
         mp3 = Path(cartella) / 'voce.mp3'
         for file in contenuti:
-            audio = []
-            for paragrafo in paragrafi_da_leggere(file):
-                voce, frequenza = sintesi.create(paragrafo, voice='if_sara', lang='it', speed=0.93)
-                audio.extend([voce, np.zeros(round(frequenza * 0.32), dtype=np.float32)])
-            soundfile.write(wav, np.concatenate(audio), frequenza)
+            paragrafi = paragrafi_da_leggere(file)
+            if not paragrafi:
+                argomenti.error(f'Nessun testo da leggere in {file.name}')
+            audio, frequenza = narra(sintesi, paragrafi)
+            soundfile.write(wav, audio, frequenza)
             subprocess.run([
                 'ffmpeg', '-v', 'error', '-y', '-i', str(wav),
-                '-af', 'loudnorm=I=-17:TP=-1.5:LRA=8', '-ar', '24000',
+                '-af', 'equalizer=f=250:t=o:w=1.3:g=1.7,'
+                'equalizer=f=3600:t=o:w=1.6:g=-1.8,loudnorm=I=-17:TP=-1.5:LRA=8',
+                '-ar', '24000',
                 '-c:a', 'libmp3lame', '-b:a', '64k', str(mp3),
             ], check=True)
             mp3.replace(destinazione / f'{file.stem}.mp3')
