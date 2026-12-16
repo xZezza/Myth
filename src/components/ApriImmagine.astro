@@ -1,0 +1,48 @@
+---
+interface Props {
+  src: string;
+  titolo: string;
+  descrizione: string;
+  didascalia?: string;
+  class?: string;
+}
+
+const { src, titolo, descrizione, didascalia, class: classe } = Astro.props;
+---
+
+<a
+  class:list={['apri-immagine', classe, { 'apri-immagine-compatta': !Astro.slots.has('default') }]}
+  href={src}
+  data-visore-titolo={titolo}
+  data-visore-descrizione={descrizione}
+  data-visore-didascalia={didascalia}
+  aria-label={`Ingrandisci l’immagine di ${titolo}`}
+  aria-haspopup="dialog"
+>
+  <slot />
+  <span class="apri-immagine-icona" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 5 5M8 10.5h5m-2.5-2.5v5" />
+    </svg>
+  </span>
+</a>
+
+<style>
+  .apri-immagine { position: relative; display: block; cursor: zoom-in; }
+  .apri-immagine-icona {
+    position: absolute;
+    inset: auto .4rem .4rem auto;
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 1px solid #d18561;
+    border-radius: .25rem;
+    background: #211713ed;
+    color: #f4e2cb;
+    pointer-events: none;
+  }
+  .apri-immagine-icona svg { width: 1.1rem; height: 1.1rem; }
+  .apri-immagine-compatta { width: 2.75rem; height: 2.75rem; }
+  .apri-immagine:hover .apri-immagine-icona, .apri-immagine:focus-visible .apri-immagine-icona { background: #633d2c; }
+</style>

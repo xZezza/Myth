@@ -1,11 +1,13 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ApriImmagine from '../components/ApriImmagine.astro';
 import Filtri from '../components/Filtri.astro';
 import FontiAntiche from '../components/FontiAntiche.astro';
 import GiocoLabirinto from '../components/GiocoLabirinto.astro';
 import Letture from '../components/Letture.astro';
 import Narrazione from '../components/Narrazione.astro';
 import Simbolo from '../components/Simbolo.astro';
+import VisoreImmagini from '../components/VisoreImmagini.astro';
 import { ambienti, nomePerIndice } from '../lib/catalogo';
 import { dopoFry } from '../lib/letture';
 import { ritrattoPer } from '../lib/ritratti';
@@ -79,7 +81,9 @@ const menu = [
     <main class="pagina" id="contenuto" tabindex="-1">
       <section class="inizio" id="inizio" data-vista="inizio" aria-labelledby="titolo-inizio">
         <div class="scena inizio-scena">
-          <img class="scena-immagine" src="/immagini/ambienti/le-origini.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
+          <ApriImmagine class="scena-immagine" src="/immagini/ambienti/le-origini.webp" titolo="Le origini" descrizione={ambienti[0].illustrazione}>
+            <img src="/immagini/ambienti/le-origini.webp" alt={ambienti[0].illustrazione} width="1672" height="941" fetchpriority="high" decoding="async" />
+          </ApriImmagine>
           <div class="inizio-testo">
             <h2 id="titolo-inizio" tabindex="-1">Le origini</h2>
             <div class="inizio-azioni">
@@ -138,15 +142,9 @@ const menu = [
             <section class="ambiente" id={id} data-ambiente={id} aria-labelledby={`titolo-${id}`} hidden={id !== 'le-origini'}>
               <header class:list={['scena', { 'scena-illustrata': illustrazione }]}>
                 {illustrazione && (
-                  <img
-                    class="scena-immagine"
-                    src={`/immagini/ambienti/${id}.webp`}
-                    alt={illustrazione}
-                    width="1672"
-                    height="941"
-                    decoding="async"
-                    loading="lazy"
-                  />
+                  <ApriImmagine class="scena-immagine" src={`/immagini/ambienti/${id}.webp`} titolo={nome} descrizione={illustrazione}>
+                    <img src={`/immagini/ambienti/${id}.webp`} alt={illustrazione} width="1672" height="941" decoding="async" loading="lazy" />
+                  </ApriImmagine>
                 )}
                 <div class="scena-testo">
                   <h2 id={`titolo-${id}`} tabindex="-1">{nome}</h2>
@@ -179,6 +177,7 @@ const menu = [
                       <span class="carta-genere">{data.genere}</span>
                       <span class="scoperta" data-scoperta hidden>Scoperta</span>
                     </button>
+                    {ritratto && <ApriImmagine class="carta-zoom" src={ritratto.url} titolo={data.nome} descrizione={ritratto.alt} />}
                   </li>
                 ))}
               </ul>
@@ -195,18 +194,20 @@ const menu = [
           {storie.map(({ id, data }) => {
             const ambiente = ambienti.find(({ nome }) => nome === data.ambiente);
             const ritratto = data.copertina && perId.get(data.copertina.id)?.ritratto;
+            const copertina = ritratto || (ambiente && { url: `/immagini/ambienti/${ambiente.id}.webp`, alt: ambiente.illustrazione });
             return (
               <li>
                 <button class="racconto" type="button" data-storia={id} aria-haspopup="dialog" aria-labelledby={`racconto-${id}`} aria-describedby={`sommario-${id}`}>
-                  {ritratto ? (
-                    <img class="racconto-ritratto" src={ritratto.url} alt="" width="560" height="700" loading="lazy" decoding="async" />
-                  ) : ambiente && <img src={`/immagini/ambienti/${ambiente.id}.webp`} alt="" width="1672" height="941" loading="lazy" decoding="async" />}
+                  {copertina && (
+                    <img class:list={{ 'racconto-ritratto': ritratto }} src={copertina.url} alt="" width={ritratto ? 560 : 1672} height={ritratto ? 700 : 941} loading="lazy" decoding="async" />
+                  )}
                   <span class="racconto-testo">
                     <span class="racconto-ambiente">{data.ambiente}</span>
                     <span class="racconto-titolo" id={`racconto-${id}`}>{data.titolo}</span>
                     <span class="racconto-sommario" id={`sommario-${id}`}>{data.sommario}</span>
                   </span>
                 </button>
+                {copertina && <ApriImmagine class="racconto-zoom" src={copertina.url} titolo={data.titolo} descrizione={copertina.alt} />}
               </li>
             );
           })}
@@ -236,6 +237,7 @@ const menu = [
                 <span class="voce-nome">{data.nome} <span class="scoperta" data-scoperta hidden>Scoperta</span></span>
                 <span class="voce-genere">{data.genere}</span>
               </button>
+              {ritratto && <ApriImmagine class="voce-zoom" src={ritratto.url} titolo={data.nome} descrizione={ritratto.alt} />}
             </li>
           ))}
         </ul>
@@ -284,6 +286,7 @@ const menu = [
         <div data-contenuto-scheda></div>
       </div>
     </dialog>
+    <VisoreImmagini />
 
     {schedeComplete.map(({ id, data, ritratto, audio, Content }) => {
       const collegate = storie.filter(({ data }) => data.collegamenti.some((scheda) => scheda.id === id));
@@ -304,14 +307,18 @@ const menu = [
                 )}
               </div>
               {ritratto && (
-                <img class="scheda-ritratto" src={ritratto.url} alt={ritratto.alt} width="560" height="700" decoding="async" />
+                <ApriImmagine src={ritratto.url} titolo={data.nome} descrizione={ritratto.alt}>
+                  <img class="scheda-ritratto" src={ritratto.url} alt={ritratto.alt} width="560" height="700" decoding="async" />
+                </ApriImmagine>
               )}
             </header>
             {audio && <Narrazione audio={audio} etichetta="Ascolta il mito" />}
             <div class="scheda-mito"><Content /></div>
             {data.immagine && (
               <figure class="opera">
-                <img src={data.immagine.url} alt={data.immagine.alt} loading="lazy" />
+                <ApriImmagine src={data.immagine.url} titolo={`Opera · ${data.nome}`} descrizione={data.immagine.alt} didascalia={data.immagine.didascalia}>
+                  <img src={data.immagine.url} alt={data.immagine.alt} loading="lazy" />
+                </ApriImmagine>
                 <figcaption>
                   {data.immagine.didascalia}{' '}<a href={data.immagine.fonte}>Scheda dell’opera</a>
                   {data.immagine.licenza && <> · <a href={data.immagine.licenza.url}>{data.immagine.licenza.nome}</a></>}
@@ -505,9 +512,13 @@ const menu = [
   }
 
   .scena::after { inset: auto 0 0; border-top: 1px solid #523426; border-bottom: 0; }
-  .scena-immagine {
+  .scena .apri-immagine.scena-immagine {
     position: absolute;
     inset: 0;
+  }
+  .scena-immagine:focus-visible { outline-offset: -3px; z-index: 1; }
+  .scena .scena-immagine .apri-immagine-icona { inset: 1.3rem .6rem auto auto; }
+  .scena-immagine img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -516,7 +527,9 @@ const menu = [
 
   .inizio { padding-bottom: 1.65rem; }
   .inizio-scena { min-height: clamp(17rem, 39vw, 29rem); align-items: end; }
-  .inizio-scena .scena-immagine { object-position: center 49%; }
+  .inizio-scena .scena-immagine img { object-position: center 49%; }
+  .scena-testo, .inizio-testo { pointer-events: none; }
+  .scena-testo > *, .inizio-testo > * { pointer-events: auto; }
   .inizio-testo {
     position: relative;
     display: grid;
@@ -577,7 +590,7 @@ const menu = [
   .menu-inizio-descrizione { color: var(--secondario); font-size: .85rem; line-height: 1.35; }
   .inizio-offline { margin: .75rem 0 0; color: var(--secondario); font-size: .85rem; }
 
-  #troia .scena-immagine, #il-mare-di-odisseo .scena-immagine { object-position: center top; }
+  #troia .scena-immagine img, #il-mare-di-odisseo .scena-immagine img { object-position: center top; }
 
   .scena-testo {
     position: relative;
@@ -602,6 +615,7 @@ const menu = [
   }
 
   .scena-testo h2 { text-shadow: 0 2px 16px #1b120c; }
+  .scena-testo h2, .scena-testo .progresso { width: fit-content; }
   #titolo-terra-degli-eroi, #titolo-il-mare-di-odisseo { max-inline-size: min(100%, 6em); text-wrap: balance; }
   .scena-testo h2:focus, .indice h2:focus { outline: none; }
   .progresso { display: flex; align-items: center; gap: .7rem; color: var(--secondario); margin: 1.1rem 0 0; font-size: .875rem; }
@@ -704,6 +718,9 @@ const menu = [
   .carta-illustrata .carta-nome, .carta-illustrata .carta-iniziale { text-shadow: 0 1px 6px #21130b; }
   .carta-illustrata .carta-genere, .carta-illustrata .carta-grafica svg { color: var(--ambra); }
   .carta-illustrata .scoperta { background: #21130be6; color: var(--ambra); }
+  .carte li, .voci li, .racconti li { position: relative; }
+  .carte .apri-immagine.carta-zoom, .racconti .apri-immagine.racconto-zoom { position: absolute; inset: .15rem .15rem auto auto; }
+  .carta-illustrata .scoperta { top: 3rem; }
   .vuoto { border: 1px solid var(--bordo); padding: 1rem; margin: .65rem 0; color: var(--secondario); }
 
   .barra {
@@ -763,6 +780,9 @@ const menu = [
   .voce-simbolo { color: var(--rame); }
   .voce-simbolo svg { width: 1.8rem; margin-inline: auto; }
   .voce-simbolo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 35%; border-radius: .25rem; }
+  .voci .apri-immagine.voce-zoom { position: absolute; left: .25rem; top: 50%; transform: translateY(-50%); }
+  .voci .voce-zoom .apri-immagine-icona { inset: auto .05rem .05rem auto; width: 1.15rem; height: 1.15rem; }
+  .voci .voce-zoom .apri-immagine-icona svg { width: .85rem; height: .85rem; }
   .voce-nome { font: 400 1.2rem/1.3 var(--titoli); }
   .voce-nome .scoperta { margin-left: .25rem; color: var(--ambra); font-family: var(--testi); }
   .voce-genere { color: var(--secondario); font-size: .875rem; }
@@ -939,10 +959,10 @@ const menu = [
     .menu-inizio a { min-height: 6rem; padding: .8rem .85rem; }
     .ambienti { justify-content: start; margin-inline: -.3rem; }
     .scena-illustrata { aspect-ratio: auto; min-height: clamp(18rem, 82vw, 23rem); }
-    #labirinto .scena-immagine, #olimpo .scena-immagine { object-position: 80% 40%; }
-    #troia .scena-immagine { object-position: 70% top; }
-    #terra-degli-eroi .scena-immagine, #oltretomba .scena-immagine { object-position: 75% 40%; }
-    #il-mare-di-odisseo .scena-immagine { object-position: 82% top; }
+    #labirinto .scena-immagine img, #olimpo .scena-immagine img { object-position: 80% 40%; }
+    #troia .scena-immagine img { object-position: 70% top; }
+    #terra-degli-eroi .scena-immagine img, #oltretomba .scena-immagine img { object-position: 75% 40%; }
+    #il-mare-di-odisseo .scena-immagine img { object-position: 82% top; }
     .scena-testo { padding-block: 1.6rem; }
     .scena-illustrata .scena-testo {
       align-self: end;

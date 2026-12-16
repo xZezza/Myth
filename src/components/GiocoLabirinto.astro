@@ -1,6 +1,7 @@
 ---
 import { direzioni, larghezza, mappa, puntoGomitolo } from '../lib/gioco-labirinto';
 import { ritrattoPer } from '../lib/ritratti';
+import ApriImmagine from './ApriImmagine.astro';
 import Gomitolo from './Gomitolo.astro';
 
 const arianna = ritrattoPer('arianna');
@@ -14,7 +15,11 @@ const pedine = [
   <h2 id="titolo-gioco" tabindex="-1">Il filo di Arianna</h2>
 
   <div class="gioco-intro" data-gioco-intro>
-    {arianna && <img src={arianna.url} alt={arianna.alt} width="560" height="700" loading="lazy" />}
+    {arianna && (
+      <ApriImmagine src={arianna.url} titolo="Arianna" descrizione={arianna.alt}>
+        <img src={arianna.url} alt={arianna.alt} width="560" height="700" loading="lazy" />
+      </ApriImmagine>
+    )}
     <div class="gioco-intro-testo">
       <p>Arianna affida a Teseo un gomitolo. Lega il filo all’ingresso e raggiungi il centro. Al ritorno, segui la casella dorata per riavvolgere il filo fino all’uscita. Il Minotauro seguirà le tue orme, anche se ti fermi.</p>
       <div class="gioco-azioni">

@@ -1,0 +1,86 @@
+<dialog class="visore" data-visore aria-labelledby="titolo-visore">
+  <header class="visore-testata">
+    <h2 id="titolo-visore" data-visore-nome></h2>
+    <form method="dialog">
+      <button type="submit" aria-label="Chiudi l’immagine" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+    </form>
+  </header>
+  <div class="visore-area" data-visore-area tabindex="0" role="region" aria-label="Immagine ingrandibile">
+    <div class="visore-tela">
+      <img data-visore-immagine alt="" hidden />
+      <p data-visore-errore role="status" hidden>Impossibile caricare l’immagine.</p>
+    </div>
+  </div>
+  <footer class="visore-piede">
+    <p class="visore-didascalia" data-visore-testo hidden></p>
+    <div class="visore-zoom" role="group" aria-label="Ingrandimento">
+      <button type="button" data-visore-meno aria-label="Riduci" disabled>−</button>
+      <button type="button" data-visore-reset aria-label="Ripristina l’ingrandimento" disabled><span data-visore-percentuale aria-live="polite">100%</span></button>
+      <button type="button" data-visore-piu aria-label="Ingrandisci" disabled>+</button>
+    </div>
+  </footer>
+</dialog>
+
+<script>
+  import '../scripts/visore-immagini';
+</script>
+
+<style>
+  .visore {
+    position: fixed;
+    inset: 0;
+    width: min(62rem, calc(100vw - 1.3rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    height: min(56rem, calc(100dvh - 1.3rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #89583f;
+    border-radius: .45rem;
+    background: #1c1512;
+    color: var(--testo);
+  }
+  .visore[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .visore::backdrop { background: #100b09e8; }
+  .visore-testata, .visore-piede { padding: .5rem .75rem; }
+  .visore-testata { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .visore-testata h2 { margin: 0; font: 400 clamp(1.05rem, 3.5vw, 1.55rem)/1.2 var(--titoli); overflow-wrap: anywhere; }
+  .visore button {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 .45rem;
+    border: 1px solid #89583f;
+    border-radius: .25rem;
+    background: #2e2019;
+    color: var(--testo);
+  }
+  .visore button:hover:not(:disabled) { background: #513326; }
+  .visore button:disabled { opacity: .48; }
+  .visore button svg { width: 1.25rem; height: 1.25rem; }
+  .visore-area {
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+    background: #100c0a;
+  }
+  .visore-area:focus-visible { outline-offset: -2px; }
+  .visore-tela {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    min-width: 100%;
+    min-height: 100%;
+  }
+  .visore-tela img { flex: none; max-width: none; height: auto; user-select: none; -webkit-user-drag: none; }
+  .visore-tela p { padding: 0 .5rem; }
+  .visore-piede { display: grid; justify-items: center; gap: .4rem; }
+  .visore-zoom { display: flex; gap: .35rem; }
+  .visore-zoom button:first-child, .visore-zoom button:last-child { font-size: 1.3rem; }
+  .visore-didascalia { max-height: min(4.5rem, 18dvh); overflow: auto; margin: 0; color: var(--secondario); font-size: .82rem; text-align: center; }
+</style>
