@@ -726,6 +726,7 @@ const menu = [
     padding: .4rem 0 max(.4rem, env(safe-area-inset-bottom));
   }
 
+  .pagina:has(> #inizio:not([hidden])) + .barra { display: none; }
   .barra-apri, .barra-inizio-mobile { display: none; }
   .barra nav { display: flex; justify-content: center; gap: .75rem; }
   .barra a {
@@ -925,10 +926,6 @@ const menu = [
     to { transform: translateY(0); }
   }
 
-  @media (width > 650px) {
-    .pagina:has(> #inizio:not([hidden])) + .barra { display: none; }
-  }
-
   @media (max-width: 960px) {
     .pagina { width: min(100% - 2.25rem, 72rem); }
     .barra nav { gap: .45rem; }
@@ -940,6 +937,7 @@ const menu = [
       width: min(100% - 1.5rem, 72rem);
       padding-bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
     }
+    .pagina:has(> #inizio:not([hidden])) { padding-bottom: 0; }
     .testata { padding-block: 1.2rem; }
     .menu-inizio { gap: .55rem; }
     .menu-inizio a { min-height: 6rem; padding: .8rem .85rem; }
