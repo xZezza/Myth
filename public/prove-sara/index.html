@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tre prove di Sara · Mythos</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #171310; color: #f4e2cb; font: 1rem/1.5 system-ui, sans-serif; color-scheme: dark; }
+    main { width: min(100% - 2rem, 42rem); margin: clamp(2rem, 5vw, 4rem) auto; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+    h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.25rem); }
+    h2 { margin: 0 0 .25rem; font-size: 1.43rem; }
+    section { border-top: 1px solid #79513d; padding: 1rem .1rem; }
+    p { margin: .25rem 0 .75rem; color: #c7ab95; }
+    audio { display: block; width: min(100%, 30rem); }
+    footer { border-top: 1px solid #79513d; padding-top: 1rem; font-size: .9rem; }
+    a { color: #edb485; text-underline-offset: .15em; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/#indice">Torna a Mythos</a></p>
+    <h1>Arianna, tre prove di Sara</h1>
+    <p>Lo stesso episodio raccontato con tre ritmi.</p>
+    <section>
+      <h2>1. Intima</h2>
+      <p>Passo calmo e pause più ampie.</p>
+      <audio controls preload="metadata" aria-label="Ascolta Sara intima" src="01-sara-intima.mp3"></audio>
+    </section>
+    <section>
+      <h2>2. Conversata</h2>
+      <p>Frasi legate e ritmo da conversazione.</p>
+      <audio controls preload="metadata" aria-label="Ascolta Sara conversata" src="02-sara-conversata.mp3"></audio>
+    </section>
+    <section>
+      <h2>3. Narrativa</h2>
+      <p>Una pausa prima della fuga e più rilievo al filo.</p>
+      <audio controls preload="metadata" aria-label="Ascolta Sara narrativa" src="03-sara-narrativa.mp3"></audio>
+    </section>
+    <footer><a href="https://ftp.theoi.com/Text/ApollodorusE.html">Pseudo-Apollodoro, <cite>Epitome</cite>, 1.8–9</a></footer>
+  </main>
+  <script>
+    const tracce = document.querySelectorAll('audio');
+    tracce.forEach((traccia) => traccia.addEventListener('play', () => {
+      tracce.forEach((altra) => { if (traccia !== altra && !altra.paused) altra.pause(); });
+    }));
+  </script>
+</body>
+</html>
