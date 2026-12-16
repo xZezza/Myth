@@ -278,6 +278,9 @@ const menu = [
 
     <dialog class="pergamena" aria-labelledby="nome-scheda">
       <div class="pergamena-corpo">
+        <button type="button" class="pergamena-indietro" aria-label="Torna indietro" data-scheda-indietro>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+        </button>
         <form method="dialog" class="pergamena-chiudi">
           <button type="submit" aria-label="Chiudi la lettura">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -848,6 +851,7 @@ const menu = [
     background: radial-gradient(ellipse at 50% 17%, #f7e7ce, #ecd7b7 74%, #e4c8a3);
     color: var(--inchiostro);
     overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
     scrollbar-color: #9e7459 #ecd7b7;
     color-scheme: light;
   }
@@ -855,9 +859,23 @@ const menu = [
   .pergamena::backdrop { background: #110b08bd; }
   .pergamena-corpo { position: relative; padding: 2.1rem clamp(1.3rem, 5vw, 3.25rem) max(2rem, env(safe-area-inset-bottom)); }
   .pergamena :focus-visible { outline-color: var(--seppia); }
-  .pergamena-chiudi { position: absolute; z-index: 1; top: .8rem; right: .8rem; margin: 0; }
-  .pergamena-chiudi button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid #a2785c; border-radius: 100%; background: #f3e1c5; }
-  .pergamena-chiudi svg { width: 1.35rem; height: 1.35rem; }
+  .pergamena-chiudi, .pergamena-indietro { position: absolute; z-index: 1; top: .35rem; margin: 0; }
+  .pergamena-chiudi { right: .4rem; }
+  .pergamena-indietro { left: .4rem; }
+  .pergamena :is(.pergamena-chiudi button, .pergamena-indietro) {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: .3rem;
+    background: transparent;
+    color: #765b48;
+  }
+  .pergamena :is(.pergamena-chiudi button, .pergamena-indietro):hover { background: #70463114; color: var(--inchiostro); }
+  .pergamena :is(.pergamena-chiudi button, .pergamena-indietro):focus-visible { outline-offset: -2px; }
+  .pergamena :is(.pergamena-chiudi, .pergamena-indietro) svg { width: 1.15rem; height: 1.15rem; }
   .scheda-testa { text-align: center; }
   .scheda-simbolo { width: 3rem; margin: auto; color: var(--seppia); }
   .scheda-testa p { margin: .4rem 0; color: var(--seppia); font-size: .875rem; }

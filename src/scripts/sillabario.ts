@@ -12,6 +12,7 @@ const barra = menuMobile.closest<HTMLElement>('.barra')!;
 const contenuto = document.querySelector<HTMLElement>('#contenuto')!;
 const cerca = document.querySelector<HTMLInputElement>('#cerca')!;
 const pergamena = document.querySelector<HTMLDialogElement>('.pergamena')!;
+const schedaIndietro = pergamena.querySelector<HTMLButtonElement>('[data-scheda-indietro]')!;
 const contenutoScheda = document.querySelector<HTMLElement>('[data-contenuto-scheda]')!;
 const chiaveScoperte = 'sillabario-mito:scoperte';
 let introduzione = document.querySelector('[data-vista="gioco"][data-prima-visita]') !== null;
@@ -19,6 +20,9 @@ let ambienteAttivo = 'le-origini';
 let indiceAutori = false;
 let apertura: HTMLButtonElement | null = null;
 let scollegaNarrazione: (() => void) | undefined;
+let modelloAperto: HTMLTemplateElement | undefined;
+let toccoIniziale: { id: number; x: number; y: number } | undefined;
+const schedePrecedenti: { modello: HTMLTemplateElement; scorrimento: number; collegamento: string }[] = [];
 
 function leggiScoperte(): Set<string> {
   try {
@@ -146,15 +150,38 @@ function apriVoce(pulsante: HTMLButtonElement) {
   const modello = document.querySelector<HTMLTemplateElement>(`#${tipo}-${CSS.escape(id)}`);
   if (!modello) return;
 
-  if (!pergamena.open) apertura = pulsante;
+  if (!pergamena.open) {
+    apertura = pulsante;
+    schedePrecedenti.length = 0;
+  } else if (modelloAperto) {
+    if (modelloAperto === modello) return;
+    schedePrecedenti.push({
+      modello: modelloAperto,
+      scorrimento: pergamena.scrollTop,
+      collegamento: `button[data-${tipo}="${CSS.escape(id)}"]`,
+    });
+  }
+  mostraScheda(modello);
+  if (scheda) registraScoperta(scheda);
+}
+
+function mostraScheda(modello: HTMLTemplateElement, scorrimento = 0, collegamento = '#nome-scheda') {
   scollegaNarrazione?.();
   contenutoScheda.replaceChildren(modello.content.cloneNode(true));
   scollegaNarrazione = collegaNarrazione(contenutoScheda);
-  if (scheda) registraScoperta(scheda);
+  modelloAperto = modello;
 
   if (!pergamena.open) pergamena.showModal();
-  pergamena.scrollTop = 0;
-  contenutoScheda.querySelector<HTMLElement>('#nome-scheda')?.focus({ preventScroll: true });
+  pergamena.scrollTop = scorrimento;
+  const destinazione = contenutoScheda.querySelector<HTMLElement>(collegamento)
+    ?? contenutoScheda.querySelector<HTMLElement>('#nome-scheda');
+  destinazione?.focus({ preventScroll: true });
+}
+
+function tornaIndietro() {
+  const precedente = schedePrecedenti.pop();
+  if (precedente) mostraScheda(precedente.modello, precedente.scorrimento, precedente.collegamento);
+  else pergamena.close();
 }
 
 menuMobile.addEventListener('click', () => {
@@ -233,9 +260,35 @@ window.addEventListener('storage', (event) => {
 pergamena.addEventListener('click', (event) => {
   if (event.target === pergamena) pergamena.close();
 });
+schedaIndietro.addEventListener('click', tornaIndietro);
+
+pergamena.addEventListener('pointerdown', (event) => {
+  if (event.pointerType !== 'touch') return;
+  toccoIniziale = undefined;
+  if (!event.isPrimary || !(event.target instanceof Element) ||
+      !contenutoScheda.contains(event.target) || event.target.closest('button, a, input, select, textarea')) return;
+  toccoIniziale = { id: event.pointerId, x: event.clientX, y: event.clientY };
+});
+
+pergamena.addEventListener('pointerup', (event) => {
+  if (event.pointerId !== toccoIniziale?.id) return;
+  const x = event.clientX - toccoIniziale.x;
+  const y = Math.abs(event.clientY - toccoIniziale.y);
+  toccoIniziale = undefined;
+  if (x >= 64 && x >= y * 1.6 && !window.getSelection()?.toString()) tornaIndietro();
+});
+
+pergamena.addEventListener('pointercancel', (event) => {
+  if (event.pointerId === toccoIniziale?.id) toccoIniziale = undefined;
+});
+
 pergamena.addEventListener('close', () => {
+  if (pergamena.open) return;
   scollegaNarrazione?.();
   scollegaNarrazione = undefined;
+  modelloAperto = undefined;
+  toccoIniziale = undefined;
+  schedePrecedenti.length = 0;
   contenutoScheda.replaceChildren();
   apertura?.focus({ preventScroll: true });
   apertura = null;
