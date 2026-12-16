@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { avanzaMinotauro, mappa, muovi, nuovaPartita, passaggi } from '../src/lib/gioco-labirinto.ts';
+import { avanzaMinotauro, mappa, muovi, nuovaPartita, passaggi, passaggiTeseo, prossimoTratto } from '../src/lib/gioco-labirinto.ts';
 
 const andata = [
   'ArrowDown', 'ArrowDown', 'ArrowRight', 'ArrowRight',
@@ -43,13 +43,35 @@ test('il Minotauro percorre passaggi validi e raggiunge Teseo fermo', () => {
   assert.equal(partita.teseo, partita.minotauro);
 });
 
-test('seguire il filo verso l’ingresso lo riavvolge e conclude la partita', () => {
+test('seguire il filo riavvolge il gomitolo mentre il Minotauro rimane dietro', () => {
   let partita = raggiungiIlCentro();
-  for (const direzione of andata.toReversed()) {
+  for (const [indice, direzione] of andata.toReversed().entries()) {
     const lunghezza = partita.filo.length;
+    const prossimaCasella = prossimoTratto(partita);
+    if (indice % 3 === 2) partita = avanzaMinotauro(partita);
+    assert.notEqual(partita.minotauro, prossimaCasella);
     partita = muovi(partita, opposta[direzione]);
+    assert.equal(partita.teseo, prossimaCasella);
     assert.equal(partita.filo.length, lunghezza - 1);
   }
   assert.equal(partita.fase, 'vinta');
   assert.deepEqual(partita.filo, nuovaPartita().filo);
+});
+
+test('dopo una deviazione Teseo riprende il filo dalla prossima casella segnata', () => {
+  const partita = raggiungiIlCentro();
+  const deviazione = ['ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowLeft'];
+  const fuoriFilo = deviazione.reduce(muovi, partita);
+  assert.equal(fuoriFilo.teseo, partita.filo[20]);
+  assert.equal(fuoriFilo.filo, partita.filo);
+
+  const allUscita = andata.slice(1, 20).toReversed()
+    .reduce((stato, direzione) => muovi(stato, opposta[direzione]), fuoriFilo);
+  assert.equal(allUscita.teseo, partita.filo[1]);
+  assert.ok(!passaggiTeseo(allUscita).some(({ direzione }) => direzione === 'ArrowUp'));
+  assert.equal(muovi(allUscita, 'ArrowUp'), allUscita);
+
+  const riagganciato = ['ArrowUp', 'ArrowUp', 'ArrowRight'].reduce(muovi, fuoriFilo);
+  assert.equal(riagganciato.teseo, prossimoTratto(partita));
+  assert.deepEqual(riagganciato.filo, partita.filo.slice(0, -1));
 });

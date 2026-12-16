@@ -16,7 +16,7 @@ const pedine = [
   <div class="gioco-intro" data-gioco-intro>
     {arianna && <img src={arianna.url} alt={arianna.alt} width="560" height="700" loading="lazy" />}
     <div class="gioco-intro-testo">
-      <p>Arianna affida a Teseo un gomitolo. Lega il filo all’ingresso e raggiungi il centro. Da lì avrai un breve vantaggio, poi il Minotauro ti inseguirà anche se ti fermi.</p>
+      <p>Arianna affida a Teseo un gomitolo. Lega il filo all’ingresso e raggiungi il centro. Al ritorno, segui la casella dorata per riavvolgere il filo fino all’uscita. Il Minotauro seguirà le tue orme, anche se ti fermi.</p>
       <div class="gioco-azioni">
         <button class="gioco-pulsante" type="button" data-avvia-gioco>Prendi il gomitolo</button>
         <a class="gioco-salta" href="#inizio" data-navigazione="inizio">Salta e vai al menu</a>
@@ -138,6 +138,10 @@ const pedine = [
   }
   .gioco-casella[data-passo] { cursor: pointer; box-shadow: inset 0 0 0 1px #aa734d; }
   .gioco-casella[data-passo]:hover { background-color: #563a2b; }
+  .gioco-casella[data-ritorno-filo] {
+    background-color: #694329;
+    box-shadow: inset 0 0 0 2px #f4bc7d;
+  }
   .gioco-filo { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .gioco-filo polyline {
     stroke: #f47e59;

@@ -1,4 +1,4 @@
-import { avanzaMinotauro, direzioni, larghezza, muovi, nuovaPartita, passaggi, puntoGomitolo, type Direzione } from '../lib/gioco-labirinto';
+import { avanzaMinotauro, direzioni, larghezza, muovi, nuovaPartita, passaggiTeseo, prossimoTratto, puntoGomitolo, type Direzione } from '../lib/gioco-labirinto';
 
 const gioco = document.querySelector<HTMLElement>('#filo-di-arianna')!;
 const intro = gioco.querySelector<HTMLElement>('[data-gioco-intro]')!;
@@ -117,7 +117,8 @@ function disegna() {
   const { fase } = partita;
   const vinta = fase === 'vinta';
   const conclusa = vinta || fase === 'persa';
-  const aperti = conclusa ? [] : passaggi(partita.teseo);
+  const aperti = passaggiTeseo(partita);
+  const prossimo = prossimoTratto(partita);
 
   posiziona(teseo, partita.teseo);
   if (partita.minotauro !== null) posiziona(minotauro, partita.minotauro);
@@ -125,6 +126,7 @@ function disegna() {
 
   caselle.forEach((casella, posizione) => {
     casella.toggleAttribute('data-passo', aperti.some((passaggio) => passaggio.posizione === posizione));
+    casella.toggleAttribute('data-ritorno-filo', posizione === prossimo);
   });
 
   mappa.toggleAttribute('data-vittoria', vinta);
@@ -142,14 +144,16 @@ function disegna() {
     return;
   }
 
-  const inFuga = fase === 'fuga';
-  const prossimoObiettivo = inFuga
-    ? (inVantaggio ? 'Hai un attimo di vantaggio. Segui il filo!' : 'Il Minotauro ti insegue. Torna all’uscita.')
-    : 'Raggiungi il centro.';
+  let prossimoObiettivo = 'Raggiungi il centro.';
+  if (fase === 'fuga') {
+    if (partita.teseo !== partita.filo.at(-1)) prossimoObiettivo = 'Raggiungi la casella dorata per riprendere il filo.';
+    else prossimoObiettivo = inVantaggio
+      ? 'Hai un attimo di vantaggio. Segui il filo!'
+      : 'Il Minotauro è sulle tue tracce. Riavvolgi il filo fino all’uscita.';
+  }
   if (obiettivo.textContent !== prossimoObiettivo) obiettivo.textContent = prossimoObiettivo;
-  const precedente = partita.filo[partita.filo.indexOf(partita.teseo) - 1];
-  const ritorno = aperti.find(({ posizione }) => posizione === precedente);
-  const indicazione = inFuga && ritorno ? `Il filo torna ${direzioni[ritorno.direzione].nome}. ` : '';
+  const ritorno = aperti.find(({ posizione }) => posizione === prossimo);
+  const indicazione = ritorno ? `Per riavvolgere il filo, vai ${direzioni[ritorno.direzione].nome}. ` : '';
   const direzioniDisponibili = `${indicazione}Puoi andare ${aperti.map(({ direzione }) => direzioni[direzione].nome).join(' o ')}.`;
   if (stato.textContent !== direzioniDisponibili) stato.textContent = direzioniDisponibili;
 }
@@ -255,7 +259,7 @@ area.addEventListener('click', (evento) => {
     return;
   }
   const casella = evento.target.closest<HTMLElement>('[data-passo]');
-  const passo = casella && passaggi(partita.teseo).find(({ posizione }) => posizione === Number(casella.dataset.casella));
+  const passo = casella && passaggiTeseo(partita).find(({ posizione }) => posizione === Number(casella.dataset.casella));
   if (passo) gioca(passo.direzione);
 });
 

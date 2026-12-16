@@ -33,10 +33,11 @@ export interface Partita {
   teseo: number;
   minotauro: number | null;
   filo: number[];
+  orme: number[];
 }
 
 export function nuovaPartita(): Partita {
-  return { fase: 'centro', teseo: ingresso, minotauro: null, filo: [ingresso] };
+  return { fase: 'centro', teseo: ingresso, minotauro: null, filo: [ingresso], orme: [] };
 }
 
 export function passaggi(posizione: number) {
@@ -54,25 +55,20 @@ export function passaggi(posizione: number) {
   });
 }
 
-function insegui(minotauro: number, teseo: number) {
-  const visitate = new Set([minotauro]);
-  const coda = passaggi(minotauro).map(({ posizione }) => ({ posizione, primoPasso: posizione }));
+export function prossimoTratto(partita: Partita) {
+  return partita.fase === 'fuga' ? partita.filo.at(-2) : undefined;
+}
 
-  for (const { posizione, primoPasso } of coda) {
-    if (posizione === teseo) return primoPasso;
-    if (visitate.has(posizione)) continue;
-    visitate.add(posizione);
-    for (const vicino of passaggi(posizione)) {
-      if (!visitate.has(vicino.posizione)) coda.push({ posizione: vicino.posizione, primoPasso });
-    }
-  }
-  return minotauro;
+export function passaggiTeseo(partita: Partita) {
+  if (partita.fase === 'vinta' || partita.fase === 'persa') return [];
+  return passaggi(partita.teseo).filter(({ posizione }) =>
+    posizione !== ingresso || partita.fase === 'centro' || prossimoTratto(partita) === ingresso
+  );
 }
 
 export function muovi(partita: Partita, direzione: Direzione): Partita {
-  const { fase, filo, minotauro } = partita;
-  if (fase === 'vinta' || fase === 'persa') return partita;
-  const passo = passaggi(partita.teseo).find((passaggio) => passaggio.direzione === direzione);
+  const { fase, filo, minotauro, orme } = partita;
+  const passo = passaggiTeseo(partita).find((passaggio) => passaggio.direzione === direzione);
   if (!passo) return partita;
 
   const teseo = passo.posizione;
@@ -80,24 +76,28 @@ export function muovi(partita: Partita, direzione: Direzione): Partita {
     const indice = filo.indexOf(teseo);
     const nuovoFilo = indice >= 0 ? filo.slice(0, indice + 1) : [...filo, teseo];
     return teseo === centro
-      ? { ...partita, fase: 'fuga', teseo, minotauro: tana, filo: nuovoFilo }
+      ? { ...partita, fase: 'fuga', teseo, minotauro: tana, filo: nuovoFilo, orme: [centro] }
       : { ...partita, teseo, filo: nuovoFilo };
   }
 
-  if (teseo === ingresso) return { ...partita, fase: 'vinta', teseo, filo: [ingresso] };
   if (teseo === minotauro) return { ...partita, fase: 'persa', teseo };
-  const indice = filo.indexOf(teseo);
-  const filoRimasto = indice >= 0 && indice < filo.length - 1 ? filo.slice(0, indice + 1) : filo;
-  return { ...partita, teseo, filo: filoRimasto };
+  const filoRimasto = teseo === prossimoTratto(partita) ? filo.slice(0, -1) : filo;
+  if (teseo === ingresso) return { ...partita, fase: 'vinta', teseo, filo: filoRimasto };
+
+  // Il Minotauro segue le orme di Teseo. Se Teseo chiude un giro, le orme del giro spariscono.
+  const indiceOrma = orme.indexOf(teseo);
+  const nuoveOrme = indiceOrma >= 0 ? orme.slice(0, indiceOrma + 1) : [...orme, teseo];
+  return { ...partita, teseo, filo: filoRimasto, orme: nuoveOrme };
 }
 
 export function avanzaMinotauro(partita: Partita): Partita {
   if (partita.fase !== 'fuga' || partita.minotauro === null) return partita;
 
-  const minotauro = insegui(partita.minotauro, partita.teseo);
+  const [minotauro, ...orme] = partita.orme;
   return {
     ...partita,
     minotauro,
+    orme,
     fase: minotauro === partita.teseo ? 'persa' : 'fuga',
   };
 }
