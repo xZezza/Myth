@@ -923,9 +923,15 @@ const menu = [
   }
 
   @media (max-width: 650px) {
+    :root {
+      --menu-margine-lato: 1.15rem;
+      --menu-margine-fondo: 1.65rem;
+      --menu-altezza-pulsante: 2.85rem;
+      --menu-distacco-pannello: .55rem;
+    }
     .pagina {
       width: min(100% - 1.5rem, 72rem);
-      padding-bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(var(--menu-margine-fondo) + var(--menu-altezza-pulsante) + .75rem + env(safe-area-inset-bottom, 0px));
     }
     .pagina:has(> #inizio:not([hidden])) { padding-bottom: 0; }
     .testata { padding-block: 1.2rem; }
@@ -948,8 +954,8 @@ const menu = [
     .barra {
       position: fixed;
       z-index: 3;
-      right: max(.85rem, env(safe-area-inset-right, 0px));
-      bottom: max(.85rem, env(safe-area-inset-bottom, 0px));
+      right: calc(var(--menu-margine-lato) + env(safe-area-inset-right, 0px));
+      bottom: calc(var(--menu-margine-fondo) + env(safe-area-inset-bottom, 0px));
       margin: 0;
       padding: 0;
       border: 0;
@@ -959,7 +965,7 @@ const menu = [
       display: flex;
       align-items: center;
       gap: .45rem;
-      min-height: 2.85rem;
+      min-height: var(--menu-altezza-pulsante);
       padding: .5rem .85rem;
       border: 1px solid #a3694b;
       border-radius: .35rem;
@@ -973,10 +979,10 @@ const menu = [
     .barra nav {
       display: none;
       position: absolute;
-      bottom: calc(100% + .55rem);
+      bottom: calc(100% + var(--menu-distacco-pannello));
       right: 0;
-      width: min(14rem, calc(100vw - 1.7rem - env(safe-area-inset-right, 0px)));
-      max-height: calc(100dvh - 5rem - env(safe-area-inset-bottom, 0px));
+      width: min(14rem, calc(100vw - 2 * var(--menu-margine-lato) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+      max-height: calc(100dvh - var(--menu-margine-fondo) - var(--menu-altezza-pulsante) - var(--menu-distacco-pannello) - 1rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       overflow-y: auto;
       flex-direction: column;
       justify-content: flex-start;
@@ -992,6 +998,13 @@ const menu = [
     .barra a:focus-visible { outline-offset: -2px; }
     .barra-inizio-desktop { display: none; }
     .barra-inizio-mobile { display: inline; }
+  }
+
+  @media (max-width: 650px) and (display-mode: standalone) {
+    :root {
+      --menu-margine-lato: 1.3rem;
+      --menu-margine-fondo: 2.15rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
