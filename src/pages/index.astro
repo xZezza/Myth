@@ -83,14 +83,14 @@ const menu = [
           <div class="inizio-testo">
             <h2 id="titolo-inizio" tabindex="-1">Le origini</h2>
             <div class="inizio-azioni">
-              <a class="inizio-visita inizio-gioco" data-navigazione="gioco" href="#filo-di-arianna">Gioca al Labirinto</a>
-              <a class="inizio-visita" data-ambiente-link href="#le-origini">Visita le Origini</a>
+              <a class="frammento-nav frammento-chiaro inizio-visita inizio-gioco" data-navigazione="gioco" href="#filo-di-arianna">Gioca al Labirinto</a>
+              <a class="frammento-nav inizio-visita" data-ambiente-link href="#le-origini">Visita le Origini</a>
             </div>
           </div>
         </div>
         <nav class="menu-inizio" aria-label="Menu iniziale">
           {menu.map(({ vista, href, titolo, descrizione }) => (
-            <a href={href} data-navigazione={vista}>
+            <a class="frammento-nav" href={href} data-navigazione={vista}>
               <span class="menu-inizio-titolo">{titolo}</span>
               <span class="menu-inizio-descrizione">{descrizione}</span>
             </a>
@@ -245,10 +245,15 @@ const menu = [
     </main>
 
     <footer class="barra">
-      <nav aria-label="Navigazione principale">
+      <button class="barra-apri" type="button" aria-expanded="false" aria-controls="navigazione-principale">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Menu
+      </button>
+      <nav id="navigazione-principale" aria-label="Navigazione principale">
         <a data-navigazione="inizio" href="#inizio">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
-          Menu
+          <span class="barra-inizio-desktop">Menu</span>
+          <span class="barra-inizio-mobile">Home</span>
         </a>
         <a data-navigazione="esplora" href="#luoghi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2 5.6-5.6 2 2-5.6 5.6-2Z"/></svg>
@@ -540,34 +545,44 @@ const menu = [
   }
   .inizio-testo h2:focus { outline: none; }
   .inizio-azioni { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .frammento-nav {
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    background: none;
+  }
+  .frammento-nav::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('/immagini/frammenti/frammento-scuro.webp') center / 100% 100% no-repeat;
+    transition: filter .16s ease;
+  }
+  .frammento-nav:hover::before, .frammento-nav:focus-visible::before { filter: brightness(1.23); }
+  .frammento-nav:active::before { filter: brightness(.92); }
+  .frammento-chiaro::before { background-image: url('/immagini/frammenti/frammento-chiaro.webp'); }
   .inizio-visita {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
-    padding: .35rem .85rem;
-    border: 1px solid var(--ambra);
-    border-radius: .2rem;
-    background: #281915;
+    min-height: 2.9rem;
+    padding: .5rem 1.05rem;
     color: #ffe5ca;
     font-size: .9rem;
     text-decoration: none;
   }
-  .inizio-visita:hover { background: #543026; }
-  .inizio-gioco { background: #ecc29a; color: #291a14; font-weight: 650; }
-  .inizio-gioco:hover { background: #ffdbb6; }
-  .menu-inizio { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: .9rem; }
+  .inizio-gioco { color: #291a14; font-weight: 650; }
+  .menu-inizio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: .95rem; }
   .menu-inizio a {
     display: grid;
-    align-content: start;
-    gap: .28rem;
-    min-height: 6.5rem;
-    padding: .78rem .9rem;
-    border: 1px solid var(--bordo);
-    border-radius: .3rem;
-    background: linear-gradient(145deg, #30201a, var(--pannello));
+    align-content: center;
+    gap: .35rem;
+    min-height: 7.3rem;
+    padding: 1rem clamp(.85rem, 3vw, 2rem);
     text-decoration: none;
   }
-  .menu-inizio a:hover { border-color: var(--rame); }
+  .menu-inizio a:nth-child(even)::before { transform: scaleX(-1); }
+  .menu-inizio a:nth-child(3)::before { transform: scaleY(-1); }
   .menu-inizio-titolo { font: 400 clamp(1.15rem, 2.5vw, 1.7rem)/1.12 var(--titoli); }
   .menu-inizio-descrizione { color: var(--secondario); font-size: .85rem; line-height: 1.35; }
   .inizio-offline { margin: .75rem 0 0; color: var(--secondario); font-size: .85rem; }
@@ -711,7 +726,7 @@ const menu = [
     padding: .4rem 0 max(.4rem, env(safe-area-inset-bottom));
   }
 
-  .pagina:has(> #inizio:not([hidden])) + .barra { display: none; }
+  .barra-apri, .barra-inizio-mobile { display: none; }
   .barra nav { display: flex; justify-content: center; gap: .75rem; }
   .barra a {
     display: flex;
@@ -910,6 +925,10 @@ const menu = [
     to { transform: translateY(0); }
   }
 
+  @media (width > 650px) {
+    .pagina:has(> #inizio:not([hidden])) + .barra { display: none; }
+  }
+
   @media (max-width: 960px) {
     .pagina { width: min(100% - 2.25rem, 72rem); }
     .barra nav { gap: .45rem; }
@@ -917,10 +936,13 @@ const menu = [
   }
 
   @media (max-width: 650px) {
-    .pagina { width: min(100% - 1.5rem, 72rem); }
+    .pagina {
+      width: min(100% - 1.5rem, 72rem);
+      padding-bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+    }
     .testata { padding-block: 1.2rem; }
-    .menu-inizio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
-    .menu-inizio a { min-height: 5.5rem; padding-inline: .72rem; }
+    .menu-inizio { gap: .55rem; }
+    .menu-inizio a { min-height: 6rem; padding: .8rem .85rem; }
     .ambienti { justify-content: start; margin-inline: -.3rem; }
     .scena-illustrata { aspect-ratio: auto; min-height: clamp(18rem, 82vw, 23rem); }
     #labirinto .scena-immagine, #olimpo .scena-immagine { object-position: 80% 40%; }
@@ -935,9 +957,53 @@ const menu = [
     }
     .progresso { margin-top: .62rem; }
     .carta { min-height: 10.5rem; }
-    .barra { margin-top: .7rem; }
-    .barra nav { gap: .25rem; }
-    .barra a { flex-direction: column; flex: 1; gap: .1rem; min-width: 0; max-width: 6rem; padding: .3rem .2rem; font-size: .8rem; }
+    .barra {
+      position: fixed;
+      z-index: 3;
+      right: max(.85rem, env(safe-area-inset-right, 0px));
+      bottom: max(.85rem, env(safe-area-inset-bottom, 0px));
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .barra-apri {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 2.85rem;
+      padding: .5rem .85rem;
+      border: 1px solid #a3694b;
+      border-radius: .35rem;
+      background: #281c17;
+      color: var(--testo);
+      font-size: .95rem;
+      box-shadow: 0 .25rem .8rem #17131080;
+    }
+    .barra-apri svg { width: 1.15rem; height: 1.15rem; }
+    .barra-apri[aria-expanded="true"] { border-color: var(--ambra); }
+    .barra nav {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + .55rem);
+      right: 0;
+      width: min(14rem, calc(100vw - 1.7rem - env(safe-area-inset-right, 0px)));
+      max-height: calc(100dvh - 5rem - env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: .12rem;
+      padding: .35rem;
+      border: 1px solid #80523c;
+      border-radius: .35rem;
+      background: var(--pannello);
+      box-shadow: 0 .4rem 1.3rem #171310b3;
+    }
+    .barra-apri[aria-expanded="true"] + nav { display: flex; }
+    .barra a { justify-content: flex-start; min-width: 0; min-height: 2.75rem; padding: .45rem .65rem; }
+    .barra a:focus-visible { outline-offset: -2px; }
+    .barra-inizio-desktop { display: none; }
+    .barra-inizio-mobile { display: inline; }
   }
 
   @media (prefers-reduced-motion: reduce) {

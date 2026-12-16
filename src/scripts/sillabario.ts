@@ -7,6 +7,8 @@ const indiceAz = vistaIndice.querySelector<HTMLElement>('.indice-az')!;
 const ambienti = Array.from(document.querySelectorAll<HTMLElement>('[data-ambiente]'));
 const navAmbienti = document.querySelectorAll<HTMLAnchorElement>('[data-ambiente-link]');
 const navPrincipale = document.querySelectorAll<HTMLAnchorElement>('[data-navigazione]');
+const menuMobile = document.querySelector<HTMLButtonElement>('.barra-apri')!;
+const barra = menuMobile.closest<HTMLElement>('.barra')!;
 const contenuto = document.querySelector<HTMLElement>('#contenuto')!;
 const cerca = document.querySelector<HTMLInputElement>('#cerca')!;
 const pergamena = document.querySelector<HTMLDialogElement>('.pergamena')!;
@@ -58,7 +60,12 @@ function vistaAttiva() {
   return introduzione && !location.hash ? 'gioco' : vistaPer(location.hash);
 }
 
+function chiudiMenuMobile() {
+  menuMobile.setAttribute('aria-expanded', 'false');
+}
+
 function mostraVista() {
+  chiudiMenuMobile();
   const destinazione = location.hash.slice(1);
   if (destinazione) introduzione = false;
   const vista = vistaAttiva();
@@ -150,19 +157,34 @@ function apriVoce(pulsante: HTMLButtonElement) {
   contenutoScheda.querySelector<HTMLElement>('#nome-scheda')?.focus({ preventScroll: true });
 }
 
+menuMobile.addEventListener('click', () => {
+  menuMobile.setAttribute('aria-expanded', String(menuMobile.getAttribute('aria-expanded') !== 'true'));
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || menuMobile.getAttribute('aria-expanded') !== 'true') return;
+  event.preventDefault();
+  chiudiMenuMobile();
+  menuMobile.focus();
+});
+
+window.matchMedia('(max-width: 650px)').addEventListener('change', chiudiMenuMobile);
+
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
+  if (!barra.contains(event.target)) chiudiMenuMobile();
 
   const collegamento = event.target.closest<HTMLAnchorElement>('[data-ambiente-link], [data-navigazione], [data-indice-autori]');
   if (collegamento && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
     const vista = vistaPer(collegamento.hash);
     const cambiaVista = vistaAttiva() !== vista;
+    const dalMenuMobile = menuMobile.getAttribute('aria-expanded') === 'true' && barra.contains(collegamento);
     const saltaIntroduzione = introduzione && vista === 'inizio';
     introduzione = false;
     if (!saltaIntroduzione && collegamento.hash !== location.hash) history.pushState(null, '', collegamento.hash);
     mostraVista();
-    if (cambiaVista || vista === 'inizio') {
+    if (cambiaVista || vista === 'inizio' || dalMenuMobile) {
       const titolo = document.getElementById(`titolo-${vista === 'esplora' ? ambienteAttivo : vista}`);
       titolo?.focus({ preventScroll: true });
       window.scrollTo(0, 0);

@@ -18,8 +18,8 @@ const pedine = [
     <div class="gioco-intro-testo">
       <p>Arianna affida a Teseo un gomitolo. Lega il filo all’ingresso e raggiungi il centro. Al ritorno, segui la casella dorata per riavvolgere il filo fino all’uscita. Il Minotauro seguirà le tue orme, anche se ti fermi.</p>
       <div class="gioco-azioni">
-        <button class="gioco-pulsante" type="button" data-avvia-gioco>Prendi il gomitolo</button>
-        <a class="gioco-salta" href="#inizio" data-navigazione="inizio">Salta e vai al menu</a>
+        <button class="frammento-nav frammento-chiaro gioco-pulsante" type="button" data-avvia-gioco>Prendi il gomitolo</button>
+        <a class="frammento-nav" href="#inizio" data-navigazione="inizio">Salta e vai al menu</a>
       </div>
       <p class="gioco-fonte">Gioco ispirato all’<a href="https://ftp.theoi.com/Text/ApollodorusE.html">Epitome di Pseudo-Apollodoro, 1.8–9</a>.</p>
     </div>
@@ -60,8 +60,8 @@ const pedine = [
       <h3 data-titolo-esito tabindex="-1"></h3>
       <p data-testo-esito></p>
       <div class="gioco-azioni">
-        <button class="gioco-pulsante" type="button" data-scheda="arianna" data-premio hidden>Apri la scheda di Arianna</button>
-        <button type="button" data-riprova>Rigioca</button>
+        <button class="frammento-nav frammento-chiaro gioco-pulsante" type="button" data-scheda="arianna" data-premio hidden>Apri la scheda di Arianna</button>
+        <button class="frammento-nav" type="button" data-riprova>Rigioca</button>
       </div>
     </div>
   </div>
@@ -93,17 +93,16 @@ const pedine = [
   .gioco-intro-testo > p:first-child { margin: 0 0 1.15rem; font: 400 clamp(1.15rem, 3.2vw, 1.6rem)/1.32 var(--titoli); }
   .gioco-fonte { margin: .95rem 0 0; color: var(--secondario); font-size: .82rem; }
   .gioco-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
-  .gioco-azioni a { color: var(--ambra); font-size: .88rem; text-underline-offset: .15em; }
-  .gioco-azioni .gioco-salta {
+  .gioco-azioni :is(button, a) {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
-    padding: .36rem .65rem;
-    border: 1px solid #95674d;
-    border-radius: .25rem;
+    min-height: 2.9rem;
+    padding: .5rem 1rem;
+    color: var(--testo);
+    font-size: .9rem;
     text-decoration: none;
   }
-  .gioco-azioni .gioco-salta:hover { background: #563429; }
+  .gioco-azioni .gioco-pulsante { color: #291a14; font-weight: 650; }
   .gioco-area {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -184,18 +183,16 @@ const pedine = [
   .gioco-frecce { display: grid; width: fit-content; grid-template-columns: repeat(3, 2.75rem); gap: .26rem; margin-top: .8rem; }
   .gioco-frecce button:first-child { grid-column: 2; }
   .gioco-frecce button:nth-child(2) { grid-column: 1; }
-  .gioco-frecce button, .gioco-azioni button {
+  .gioco-frecce button {
     min-height: 2.75rem;
-    padding: .36rem .65rem;
+    padding: 0;
     border: 1px solid #95674d;
     border-radius: .25rem;
     background: #37231b;
-    font-size: .9rem;
+    font-size: 1.3rem;
+    touch-action: manipulation;
   }
-  .gioco-frecce button { padding: 0; font-size: 1.3rem; touch-action: manipulation; }
-  .gioco-frecce button:hover, .gioco-azioni button:hover { background: #563429; }
-  .gioco-azioni .gioco-pulsante { border-color: var(--ambra); background: #ecc29a; color: #291a14; font-weight: 650; }
-  .gioco-azioni .gioco-pulsante:hover { background: #ffdbb6; }
+  .gioco-frecce button:hover { background: #563429; }
   .gioco-gomitolo { width: 3.55rem; margin-bottom: .35rem; }
   .gioco-esito p { margin: .5rem 0 .85rem; }
 
