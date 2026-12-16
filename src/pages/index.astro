@@ -381,20 +381,10 @@ const menu = [
     ))}
 
     <script>
+      import { registraOffline } from '../scripts/aggiornamento';
       import '../scripts/sillabario';
 
-      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-        const stato = document.querySelector<HTMLElement>('[data-stato-offline]');
-
-        void navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
-          .then(() => navigator.serviceWorker.ready)
-          .then(() => {
-            if (!stato) return;
-            stato.hidden = false;
-            stato.textContent = 'Schede disponibili offline';
-          })
-          .catch((errore) => console.warn('Impossibile preparare Mythos per la lettura offline.', errore));
-      }
+      if (import.meta.env.PROD) registraOffline();
     </script>
   </body>
 </html>
